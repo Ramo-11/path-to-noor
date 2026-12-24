@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Heart, Pencil, Play, FileText, Video } from "lucide-react";
+import { requireAdminPage } from "@/lib/admin-auth";
 import { getStories } from "@/lib/data";
 import { paginationSchema } from "@/lib/validations";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
@@ -31,6 +32,7 @@ export default async function StoriesPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  await requireAdminPage();
   const raw = await searchParams;
   const parsed = paginationSchema.safeParse(raw);
   const params = parsed.success

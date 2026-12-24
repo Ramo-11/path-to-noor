@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth-config";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/db/connection";
@@ -35,6 +37,12 @@ export async function getCurrentAdmin(requireSuper = false): Promise<AdminSessio
 
   return { user: { ...session.user, role: dbUser.role } };
 }
+
+export const requireAdminPage = cache(async (requireSuper = false): Promise<AdminSession> => {
+  const admin = await getCurrentAdmin(requireSuper);
+  if (!admin) redirect("/admin/login");
+  return admin;
+});
 
 async function guard(requireSuper: boolean): Promise<AuthResult> {
   const session = await auth();

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HelpCircle, Pencil } from "lucide-react";
+import { requireAdminPage } from "@/lib/admin-auth";
 import { getQuizzes } from "@/lib/data";
 import { paginationSchema } from "@/lib/validations";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
@@ -88,6 +89,7 @@ export default async function QuizzesPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await requireAdminPage();
   const rawParams = await searchParams;
   const params = paginationSchema.parse(rawParams);
   const { data, pagination } = await getQuizzes(params);

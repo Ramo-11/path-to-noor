@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BookOpen, Pencil } from "lucide-react";
+import { requireAdminPage } from "@/lib/admin-auth";
 import { TopicIcon } from "@/components/admin/TopicIcon";
 import { getTopics } from "@/lib/data";
 import { paginationSchema } from "@/lib/validations";
@@ -25,6 +26,7 @@ export default async function TopicsPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  await requireAdminPage();
   const raw = await searchParams;
   const parsed = paginationSchema.safeParse(raw);
   const params = parsed.success

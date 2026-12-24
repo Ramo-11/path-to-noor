@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BookOpen, Route, GraduationCap, Users, Layers, FileQuestion, Flag } from "lucide-react";
+import { requireAdminPage } from "@/lib/admin-auth";
 import { getDashboardStats } from "@/lib/data";
 import { connectDB } from "@/db/connection";
 import { MentorRequest } from "@/db/models/MentorRequest";
@@ -8,6 +9,7 @@ import { LessonReport } from "@/db/models/LessonReport";
 import { AnalyticsCharts } from "@/components/admin/AnalyticsCharts";
 
 export default async function AdminDashboardPage() {
+  await requireAdminPage();
   const stats = await getDashboardStats();
   await connectDB();
   const [openReports, pendingRequests, pendingVolunteers] = await Promise.all([

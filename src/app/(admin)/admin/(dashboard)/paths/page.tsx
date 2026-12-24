@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Route, Pencil, Users, BarChart3 } from "lucide-react";
+import { requireAdminPage } from "@/lib/admin-auth";
 import { getLearningPaths, getPopularPaths } from "@/lib/data";
 import { paginationSchema } from "@/lib/validations";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
@@ -154,6 +155,7 @@ export default async function PathsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await requireAdminPage();
   const rawParams = await searchParams;
   const params = paginationSchema.parse(rawParams);
 

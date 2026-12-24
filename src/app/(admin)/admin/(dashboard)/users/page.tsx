@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Users } from "lucide-react";
+import { requireAdminPage } from "@/lib/admin-auth";
 import { connectDB } from "@/db/connection";
 import { User } from "@/db/models/User";
 import { paginationSchema } from "@/lib/validations";
@@ -20,6 +21,7 @@ export default async function UsersPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await requireAdminPage();
   const rawParams = await searchParams;
   const params = paginationSchema.parse(rawParams);
   const unverifiedOnly = rawParams.status === "unverified";

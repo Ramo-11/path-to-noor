@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { requireAdminPage } from "@/lib/admin-auth";
 import { getLearningPathById, getPathAnalytics } from "@/lib/data";
 import { Route, ArrowLeft, Users, CheckCircle, TrendingUp, BookOpen } from "lucide-react";
 
@@ -8,6 +9,7 @@ export default async function PathAnalyticsPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdminPage();
   const { id } = await params;
 
   const [path, analytics] = await Promise.all([

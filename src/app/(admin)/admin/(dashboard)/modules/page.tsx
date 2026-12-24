@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Layers, Pencil } from "lucide-react";
+import { requireAdminPage } from "@/lib/admin-auth";
 import { getModules } from "@/lib/data";
 import { paginationSchema } from "@/lib/validations";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
@@ -25,6 +26,7 @@ export default async function ModulesPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  await requireAdminPage();
   const raw = await searchParams;
   const parsed = paginationSchema.safeParse(raw);
   const params = parsed.success
