@@ -15,6 +15,7 @@ import {
   SubjectMemberProvider,
 } from "@/components/library/SubjectMember";
 import { buildSubjectContent } from "@/components/library/library-data";
+import { pageAlternates } from "@/lib/page-alternates";
 
 export const revalidate = 300;
 
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: localized(topic.name, locale),
     description: localized(topic.description, locale),
+    alternates: pageAlternates(locale, `/library/${slug}`),
   };
 }
 

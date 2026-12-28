@@ -17,6 +17,7 @@ import { HomeHero, HomeMentor } from "@/components/home/HomePersonal";
 import { HomeHowItWorks, HomePaths } from "@/components/home/HomeMember";
 import { Stories } from "@/components/home/Stories";
 import { toStoryView, type StoryView } from "@/components/home/story-view";
+import { pageAlternates } from "@/lib/page-alternates";
 
 export const revalidate = 300;
 
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: { absolute: t("meta.title") },
     description: t("meta.description"),
+    alternates: pageAlternates(locale),
   };
 }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalLayout } from "@/components/legal/LegalLayout";
+import { pageAlternates } from "@/lib/page-alternates";
 
 export async function generateMetadata({
   params,
@@ -12,6 +13,7 @@ export async function generateMetadata({
   return {
     title: t("termsTitle"),
     description: t("termsDescription"),
+    alternates: pageAlternates(locale, "/terms"),
   };
 }
 

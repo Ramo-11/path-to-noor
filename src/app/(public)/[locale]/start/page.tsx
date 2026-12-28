@@ -4,6 +4,7 @@ import { getPathOutlines } from "@/lib/learning";
 import { routing } from "@/i18n/routing";
 import { StartRegion } from "@/components/placement/StartRegion";
 import { buildRecommendations, type Recommendations } from "@/components/placement/recommendations";
+import { pageAlternates } from "@/lib/page-alternates";
 
 export const revalidate = 300;
 
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: t("meta.title"),
     description: t("meta.description"),
+    alternates: pageAlternates(locale, "/start"),
   };
 }
 

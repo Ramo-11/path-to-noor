@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { TrackPrimaryLink } from "@/components/tracks/TrackPrimaryLink";
@@ -5,11 +6,21 @@ import { PageBanner } from "@/components/primer/PageBanner";
 import { LibraryRegion } from "@/components/library/LibraryRegion";
 import { buildLibrarySubjects } from "@/components/library/library-data";
 import type { LibrarySubjectCard } from "@/components/library/library-types";
+import { pageAlternates } from "@/lib/page-alternates";
 
 export const revalidate = 300;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: pageAlternates(locale, "/library") };
 }
 
 export default async function LibraryPage({

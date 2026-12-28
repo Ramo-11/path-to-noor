@@ -38,14 +38,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Basmet Dawah", statusBarStyle: "default" },
-  alternates: {
-    canonical: "/",
-    languages: {
-      en: "/en",
-      ar: "/ar",
-      es: "/es",
-    },
-  },
   openGraph: {
     type: "website",
     locale: "en_US",

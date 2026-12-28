@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPathsByTrack, type TrackGroups } from "@/lib/learning";
 import { routing } from "@/i18n/routing";
 import { PathsList } from "@/components/paths/PathsList";
+import { pageAlternates } from "@/lib/page-alternates";
 
 export const revalidate = 300;
 
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
+    alternates: pageAlternates(locale, "/paths"),
   };
 }
 

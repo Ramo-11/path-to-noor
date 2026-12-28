@@ -4,6 +4,7 @@ import { routing } from "@/i18n/routing";
 import { PageBanner } from "@/components/primer/PageBanner";
 import { GuestIntro } from "@/components/mentor/GuestIntro";
 import { MentorPageView } from "@/components/mentor/MentorPageView";
+import { pageAlternates } from "@/lib/page-alternates";
 
 export const revalidate = 3600;
 
@@ -21,6 +22,7 @@ export async function generateMetadata({
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
+    alternates: pageAlternates(locale, "/mentor"),
   };
 }
 
