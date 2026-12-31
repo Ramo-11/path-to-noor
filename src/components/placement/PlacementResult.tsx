@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/primer/Button";
 import { Spinner } from "@/components/primer/Spinner";
+import { FirstDaysCard } from "@/components/first-days/FirstDaysCard";
 import { Link } from "@/i18n/navigation";
 import type { PlacementReason } from "@/lib/placement";
 import { STAGE_NUMBER, type StageKey } from "@/lib/stages";
@@ -120,6 +121,10 @@ export function PlacementResult({
       <div className="mt-10 sm:mt-12">
         <RecommendedPath recommendation={recommendation} stage={stage} />
       </div>
+
+      {stage === "beginning" ? (
+        <FirstDaysCard headingId="placement-first-days-title" className="mt-8" />
+      ) : null}
 
       {learningAlone ? (
         <section

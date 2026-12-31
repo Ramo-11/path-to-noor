@@ -1,6 +1,6 @@
 {
   "slug": "watch-why-bad-things-happen",
-  "minutes": 14,
+  "minutes": 11,
   "title": {
     "en": "Why do bad things happen?",
     "ar": "لماذا تقع المصائب؟",
@@ -25,7 +25,7 @@
   },
   "sources": [],
   "video": {
-    "url": "https://www.youtube.com/watch?v=vg4cK0Xlsq0",
+    "url": "https://www.youtube.com/watch?v=K3THcRB1HHo",
     "title": {
       "en": "Why do bad things happen?",
       "ar": "لماذا تقع المصائب؟",
@@ -36,6 +36,6 @@
       "ar": "د. عمر سليمان",
       "es": "Dr. Omar Suleiman"
     },
-    "seconds": 840
+    "seconds": 680
   }
 }

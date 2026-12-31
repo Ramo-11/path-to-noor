@@ -61,6 +61,13 @@ Decision (Omar, 2026-10-24): the site serves three audiences, chosen with one qu
 - (pending) Omar: Turnstile site in Cloudflare, both keys in Render, redeploy. Then clear the existing spam accounts with the Users page bulk delete.
 - (pending) Legal pages still describe the site as for new Muslims.
 
+## First 30 days, videos and content review (2026-12-31)
+- (done) First 7 days and 30 days checklist at `/first-30-days` in EN/AR/ES, for guests and accounts.
+- (done) Three unavailable videos replaced; the 13 older video lessons now have titles and text in all three languages.
+- (done) Content errors fixed; list and open points for a scholar in `docs/content-review.md`.
+- (pending) After the deploy: `NODE_ENV=production npm run import:content -- --strict-audio` (needs Omar's yes).
+- (pending) Someone watches the three replacement videos in full.
+
 ## Content rules (Omar, 2026-09-24)
 
 - Religious text is never written from memory: Quran from the Tanzil Uthmani text, hadith only sahih or hasan; a hadith any recognized grader calls weak is left out.

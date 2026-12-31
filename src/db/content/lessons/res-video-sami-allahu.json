@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-sami-allahu",
+  "minutes": 1,
+  "title": {
+    "en": "What to say when rising from the bow: how to say it",
+    "ar": "ما يقال عند الرفع من الركوع: كيف تنطقه",
+    "es": "Qué decir al levantarte de la inclinación: cómo decirlo"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "Hear how to say Sami'a Allahu liman hamidah."
+      }
+    ],
+    "ar": [
+      {
+        "p": "استمع إلى نطق «سمع الله لمن حمده»."
+      }
+    ],
+    "es": [
+      {
+        "p": "Escucha cómo se dice Sami'a Allahu liman hamidah."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=mt1JX2PCpB8",
+    "title": {
+      "en": "What to say when rising from the bow: how to say it",
+      "ar": "ما يقال عند الرفع من الركوع: كيف تنطقه",
+      "es": "Qué decir al levantarte de la inclinación: cómo decirlo"
+    },
+    "by": {
+      "en": "My Islam",
+      "ar": "My Islam",
+      "es": "My Islam"
+    },
+    "seconds": 26
+  }
+}

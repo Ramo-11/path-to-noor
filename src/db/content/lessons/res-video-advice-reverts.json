@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-advice-reverts",
+  "minutes": 10,
+  "title": {
+    "en": "Advice for new Muslims",
+    "ar": "نصائح لمن أسلم حديثا",
+    "es": "Consejos para nuevos musulmanes"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "Mufti Menk gives advice to people who became Muslim recently."
+      }
+    ],
+    "ar": [
+      {
+        "p": "يقدّم المفتي منك نصائح لمن أسلم حديثا."
+      }
+    ],
+    "es": [
+      {
+        "p": "Mufti Menk da consejos a quienes se hicieron musulmanes hace poco."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=MLRLW-Co80Y",
+    "title": {
+      "en": "Advice for new Muslims",
+      "ar": "نصائح لمن أسلم حديثا",
+      "es": "Consejos para nuevos musulmanes"
+    },
+    "by": {
+      "en": "Mufti Menk",
+      "ar": "المفتي إسماعيل منك",
+      "es": "Mufti Menk"
+    },
+    "seconds": 592
+  }
+}

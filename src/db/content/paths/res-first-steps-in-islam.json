@@ -21,5 +21,24 @@
       "ar": "تقرأ سورة الفاتحة وثلاث سور قصيرة وتعرف معانيها",
       "es": "Recitar Al-Fatiha y tres suras cortas, y saber lo que significan"
     }
+  ],
+  "steps": [
+    {
+      "slug": "res-pillars-essentials",
+      "description": {
+        "en": "Learn the shahada, the six pillars of faith, and the five pillars of Islam.",
+        "ar": "تعلّم الشهادتين وأركان الإيمان الستة وأركان الإسلام الخمسة.",
+        "es": "Aprende la shahada, los seis pilares de la fe y los cinco pilares del Islam."
+      }
+    },
+    {
+      "slug": "res-prayer-fundamentals"
+    },
+    {
+      "slug": "res-prayer-videos"
+    },
+    {
+      "slug": "res-short-surahs"
+    }
   ]
 }

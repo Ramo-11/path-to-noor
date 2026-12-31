@@ -5,6 +5,8 @@ import { Button } from "@/components/primer/Button";
 import { Notice } from "@/components/primer/Notice";
 import { PageBanner, type BannerTone } from "@/components/primer/PageBanner";
 import { useMemberResource } from "@/components/lesson/use-member-resource";
+import { FirstDaysCard } from "@/components/first-days/FirstDaysCard";
+import { FIRST_DAYS_ITEMS } from "@/lib/first-days";
 import { refreshLearner, useLearner } from "@/lib/use-learner";
 import type { MeSignedIn } from "@/lib/me-types";
 import type { LearnerState } from "@/lib/learning-types";
@@ -27,6 +29,7 @@ function toState(me: MeSignedIn): LearnerState {
     track: me.track,
     placement: me.placement,
     completedLessonIds: me.completedLessonIds,
+    firstDays: me.firstDays,
     currentPath: me.currentPath,
     recommendedPath: me.recommendedPath,
     recommendedIsFallback: me.recommendedIsFallback,
@@ -92,6 +95,10 @@ function JourneyMember({ me }: { me: MeSignedIn }) {
         <StageBlock placement={state.placement} track={state.track} t={t} tStages={tStages} tTracks={tTracks} />
         <ContinueBlock state={state} locale={locale} t={t} tLearning={tLearning} tStages={tStages} />
       </div>
+
+      {state.track === "new" && state.firstDays.length < FIRST_DAYS_ITEMS.length ? (
+        <FirstDaysCard headingId="journey-first-days" className="mt-10 sm:mt-14" />
+      ) : null}
 
       {state.startedPaths.length > 0 ? (
         <section className="mt-10 sm:mt-14">

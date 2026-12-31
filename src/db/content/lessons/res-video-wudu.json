@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-wudu",
+  "minutes": 13,
+  "title": {
+    "en": "Wudu, step by step",
+    "ar": "الوضوء خطوة بخطوة",
+    "es": "El wudu paso a paso"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "Watch the whole wudu from start to finish."
+      }
+    ],
+    "ar": [
+      {
+        "p": "شاهد الوضوء كاملا من أوله إلى آخره."
+      }
+    ],
+    "es": [
+      {
+        "p": "Mira todo el wudu de principio a fin."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=P29LMOHhpjE",
+    "title": {
+      "en": "Wudu, step by step",
+      "ar": "الوضوء خطوة بخطوة",
+      "es": "El wudu paso a paso"
+    },
+    "by": {
+      "en": "Majed Mahmoud",
+      "ar": "ماجد محمود",
+      "es": "Majed Mahmoud"
+    },
+    "seconds": 782
+  }
+}

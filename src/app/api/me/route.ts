@@ -27,6 +27,7 @@ export async function GET() {
       track: state.track ?? sessionTrack(user),
       placement: state.placement,
       completedLessonIds: state.completedLessonIds,
+      firstDays: state.firstDays,
       currentPath: state.currentPath,
       recommendedPath: state.recommendedPath,
       recommendedIsFallback: state.recommendedIsFallback,

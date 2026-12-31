@@ -31,6 +31,7 @@ export interface IUser extends Document {
     topicId: mongoose.Types.ObjectId;
     completedAt: Date;
   }>;
+  firstDays?: string[];
   assignedMentorId?: mongoose.Types.ObjectId;
   placement?: {
     stage: StageKey;
@@ -108,6 +109,7 @@ const UserSchema = new Schema<IUser>(
         completedAt: { type: Date, default: Date.now },
       },
     ],
+    firstDays: { type: [String], default: undefined },
     assignedMentorId: { type: Schema.Types.ObjectId, ref: "User", default: undefined },
     placement: {
       type: new Schema(

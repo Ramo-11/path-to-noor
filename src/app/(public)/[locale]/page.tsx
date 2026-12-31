@@ -14,6 +14,7 @@ import {
   toPathView,
 } from "@/components/placement/recommendations";
 import { HomeHero, HomeMentor } from "@/components/home/HomePersonal";
+import { HomeFirstDays } from "@/components/home/HomeFirstDays";
 import { HomeHowItWorks, HomePaths } from "@/components/home/HomeMember";
 import { TalkBand } from "@/components/home/TalkBand";
 import { Stories } from "@/components/home/Stories";
@@ -82,6 +83,7 @@ export default async function HomePage({ params }: PageProps) {
       <HomeHero candidates={candidates} views={views} />
       <TalkBand />
       <HomeHowItWorks />
+      <HomeFirstDays />
       <HomePaths paths={outlines} />
       <HomeMentor />
       <Stories stories={stories} />

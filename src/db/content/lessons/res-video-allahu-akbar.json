@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-allahu-akbar",
+  "minutes": 1,
+  "title": {
+    "en": "Allahu akbar: how to say it",
+    "ar": "الله أكبر: كيف تنطقها",
+    "es": "Allahu akbar: cómo decirlo"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "Hear how to say Allahu akbar, the words that open the prayer."
+      }
+    ],
+    "ar": [
+      {
+        "p": "استمع إلى نطق «الله أكبر»، وهي ما تُفتتح به الصلاة."
+      }
+    ],
+    "es": [
+      {
+        "p": "Escucha cómo se dice Allahu akbar, las palabras que abren la oración."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=8cf_ylHJZ6I",
+    "title": {
+      "en": "Allahu akbar: how to say it",
+      "ar": "الله أكبر: كيف تنطقها",
+      "es": "Allahu akbar: cómo decirlo"
+    },
+    "by": {
+      "en": "islamtics",
+      "ar": "islamtics",
+      "es": "islamtics"
+    },
+    "seconds": 42
+  }
+}

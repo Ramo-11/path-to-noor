@@ -48,3 +48,34 @@ Two new paths in English, Arabic, and Spanish. "Discover Islam" (9 `discover-*` 
 5. **History and Quran facts without a fetched source**: the Prophet's dates (570, 595, 610, 622, 632, given as approximate), the compilation under Abu Bakr and Uthman paraphrased from Bukhari 4986/4987, longest and shortest surahs, "millions of huffaz", the Quran text matching worldwide apart from recognized readings.
 6. **Jesus and Mary** (`discover-jesus-in-islam`): the crucifixion (4:157) and divinity differences stated calmly with fetched verses; check the tone for Christian readers.
 7. **Mentor guidance** (`mentor-*`): same-gender one-to-one mentoring is presented as this site's practice, not a ruling; no fatwas, refer to a scholar; name and dress changes not rushed; holiday and family traditions deferred to a scholar or imam; general safety advice (emergency services, self-harm).
+
+## Pre-launch review (2026-12-31)
+
+All 290 Quran quotes in the three languages were compared by script with Saheeh International, Isa García and the Uthmani text, and all 390 hadith references in the English lessons with an offline copy of the collections (text, number and grade).
+
+Fixed in English, Arabic and Spanish where the error was there:
+
+1. **Three Quran quotes cut in the middle of a sentence**: 65:3 (`res-meaning-tawakkul`), 60:8 (`res-non-muslim-holidays`) and 59:7 (`hadith-what-is-sunnah`). English only; now quoted to the end of the sentence.
+2. **Recitation in Fajr** (`res-recite-ikhlaas`): read as if Fajr had a third and fourth rak'ah. Now says Fajr has only two, with a surah after Al-Fatiha in both (Bukhari 776, Muslim 451).
+3. **When the tashahhud is said** (`res-recite-tahiyyaat`): said "every sitting", which clashed with the sitting between the two prostrations in `res-prayer-parts`. English and Spanish.
+4. **Barak Allahu lak or fik** (`res-meaning-mashallah`): the summary used a different phrase from the one the lesson teaches. The source for Tirmidhi 2689 now opens sunnah.com instead of a raw data file.
+5. **"The five beliefs"**: the first step of First Steps in Islam said five; the lessons teach six pillars of faith.
+
+Left as they are, for a scholar to decide:
+
+1. **Tirmidhi 3426** (dua when leaving home, `res-meaning-tawakkul`): sahih according to al-Albani (Abu Dawud 5095), weak in the Darussalam edition of Tirmidhi. Our own rule removes a hadith when a recognized grader calls it weak.
+2. **Wiping the ears** (`res-how-to-wudu`): the steps do not mention it. Most scholars hold it is a sunnah and the wudu is valid without it; the Hanbali school holds it is required (IslamQA, https://qaf.ai/passages/6eff6b04-2021-5ccc-9676-c23ce52f5c5c). Suggestion: add it as a sunnah.
+3. **"You can begin praying now, as best you can"** (`/first-30-days`): new wording, based on `res-meaning-five-pillars` (Bukhari 7288, Muslim 1337).
+4. **Order of the checklist**: shahada, wudu, prayer times, the prayer, Al-Fatiha, a mentor, the five pillars, then prayer words, belief and daily life.
+
+## Videos (2026-12-31)
+
+All 71 YouTube videos and 3 playlists were checked with YouTube's own embed service. Three could not be played and were replaced. The replacements were chosen from title, speaker and description; nobody has watched them in full yet.
+
+| Lesson | Was | Now |
+|---|---|---|
+| `watch-why-bad-things-happen` | Dr. Omar Suleiman, removed from YouTube | Dr. Omar Suleiman, Yaqeen Institute, "Why Is There So Much Suffering in The World?" (K3THcRB1HHo) |
+| `res-video-salah-with-meaning` | Private video | Iqbal Nasim, Islam Channel, "How to pray in Islam" (57mvyD9Rk1U) |
+| `res-video-wudu` | Facebook link that cannot play on the site | Majed Mahmoud, "How to Make Wudu, Step by Step" (P29LMOHhpjE) |
+
+The 13 older `res-video-*` lessons had English titles only. They now have content files with titles and text in all three languages.

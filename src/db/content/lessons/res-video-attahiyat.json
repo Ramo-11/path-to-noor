@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-attahiyat",
+  "minutes": 1,
+  "title": {
+    "en": "The tashahhud: how to say it",
+    "ar": "التشهد: كيف تنطقه",
+    "es": "El tashahhud: cómo decirlo"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "Hear the whole tashahhud slowly, and repeat it a line at a time."
+      }
+    ],
+    "ar": [
+      {
+        "p": "استمع إلى التشهد كاملا ببطء، وردده سطرا سطرا."
+      }
+    ],
+    "es": [
+      {
+        "p": "Escucha todo el tashahhud despacio y repítelo línea por línea."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=_wwegawIKjY",
+    "title": {
+      "en": "The tashahhud: how to say it",
+      "ar": "التشهد: كيف تنطقه",
+      "es": "El tashahhud: cómo decirlo"
+    },
+    "by": {
+      "en": "My Islam",
+      "ar": "My Islam",
+      "es": "My Islam"
+    },
+    "seconds": 61
+  }
+}

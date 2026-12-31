@@ -48,6 +48,10 @@ export function refreshLearner(): Promise<void> {
   return inflight;
 }
 
+export function updateLearner(change: (me: MeSignedIn) => MeSignedIn) {
+  if (snapshot.me) publish({ ...snapshot, me: change(snapshot.me) });
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => {

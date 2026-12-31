@@ -372,9 +372,9 @@ async function seed() {
         "Esenciales de los Pilares del Islam"
       ),
       description: tri(
-        "Learn the Shahaadah, the five beliefs, and the five pillars of Islam.",
-        "تعلم الشهادة والمعتقدات الخمس وأركان الإسلام الخمسة.",
-        "Aprende la Shahaadah, las cinco creencias y los cinco pilares del Islam."
+        "Learn the shahada, the six pillars of faith, and the five pillars of Islam.",
+        "تعلّم الشهادتين وأركان الإيمان الستة وأركان الإسلام الخمسة.",
+        "Aprende la shahada, los seis pilares de la fe y los cinco pilares del Islam."
       ),
       topicIds: [topicPillars._id as Types.ObjectId],
     },
@@ -636,7 +636,7 @@ async function seed() {
         title: tri("Performing Wudu Like the Prophet (PBUH)", "", ""),
         contentEn: tiptapVideoDoc(
           "Step-by-step Wudu (ablution) demonstration",
-          "https://fb.watch/nti9wVlZoh/?mibextid=ZbWKwL"
+          "https://www.youtube.com/watch?v=P29LMOHhpjE"
         ),
         published: true,
       },
@@ -645,7 +645,7 @@ async function seed() {
         title: tri("Salah With Meaning — Step by Step", "", ""),
         contentEn: tiptapVideoDoc(
           "Prayer demonstration with translation and meaning",
-          "https://www.youtube.com/watch?v=SevO7B124yU"
+          "https://www.youtube.com/watch?v=57mvyD9Rk1U"
         ),
         published: true,
       },

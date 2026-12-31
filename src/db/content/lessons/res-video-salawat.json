@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-salawat",
+  "minutes": 1,
+  "title": {
+    "en": "Salawat on the Prophet: how to say it",
+    "ar": "الصلاة على النبي: كيف تنطقها",
+    "es": "La salawat por el Profeta: cómo decirla"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "Hear the salawat that comes after the tashahhud at the end of the prayer."
+      }
+    ],
+    "ar": [
+      {
+        "p": "استمع إلى الصلاة على النبي التي تأتي بعد التشهد في آخر الصلاة."
+      }
+    ],
+    "es": [
+      {
+        "p": "Escucha la salawat que va después del tashahhud al final de la oración."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=3yenzvkkTKU",
+    "title": {
+      "en": "Salawat on the Prophet: how to say it",
+      "ar": "الصلاة على النبي: كيف تنطقها",
+      "es": "La salawat por el Profeta: cómo decirla"
+    },
+    "by": {
+      "en": "My Islam",
+      "ar": "My Islam",
+      "es": "My Islam"
+    },
+    "seconds": 48
+  }
+}
