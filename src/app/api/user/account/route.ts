@@ -4,6 +4,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth-config";
 import { connectDB } from "@/db/connection";
 import { User } from "@/db/models/User";
+import { HelpRequest } from "@/db/models/HelpRequest";
 import { MentorRequest } from "@/db/models/MentorRequest";
 import { rateLimitShared, getClientIp } from "@/lib/rate-limit";
 
@@ -67,6 +68,10 @@ export async function DELETE(request: NextRequest) {
       { $set: { mentorId: null, status: "pending" } }
     );
     await MentorRequest.updateMany({ mentorId: userId }, { $set: { mentorId: null } });
+    await HelpRequest.updateMany(
+      { mentorId: userId },
+      { $set: { status: "new" }, $unset: { mentorId: 1, matchedAt: 1 } }
+    );
     await User.updateMany({ assignedMentorId: userId }, { $unset: { assignedMentorId: 1 } });
     await User.deleteOne({ _id: userId });
 

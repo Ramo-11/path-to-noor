@@ -37,6 +37,23 @@ MentorRequestSchema.index({ revertId: 1 });
 MentorRequestSchema.index({ mentorId: 1 });
 MentorRequestSchema.index({ status: 1 });
 
+MentorRequestSchema.pre(
+  [
+    "find",
+    "findOne",
+    "countDocuments",
+    "distinct",
+    "updateOne",
+    "updateMany",
+    "deleteMany",
+    "findOneAndUpdate",
+    "findOneAndDelete",
+  ],
+  function () {
+    this.where("kind").exists(false);
+  }
+);
+
 export const MentorRequest: Model<IMentorRequest> =
   mongoose.models.MentorRequest ||
   mongoose.model<IMentorRequest>("MentorRequest", MentorRequestSchema);

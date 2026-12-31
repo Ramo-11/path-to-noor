@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import mongoose from "mongoose";
 import { User } from "@/db/models/User";
+import { HelpRequest } from "@/db/models/HelpRequest";
 import { MentorRequest } from "@/db/models/MentorRequest";
 import { MentorApplication } from "@/db/models/MentorApplication";
 import { sendPasswordResetEmail, sendInvitationEmail } from "@/lib/email";
@@ -49,6 +50,10 @@ export async function deleteLearners(ids: string[]): Promise<number> {
     { $set: { status: "pending" }, $unset: { mentorId: 1 } }
   );
   await MentorRequest.updateMany({ mentorId: { $in: targetIds } }, { $unset: { mentorId: 1 } });
+  await HelpRequest.updateMany(
+    { mentorId: { $in: targetIds } },
+    { $set: { status: "new" }, $unset: { mentorId: 1, matchedAt: 1 } }
+  );
   await User.updateMany(
     { assignedMentorId: { $in: targetIds } },
     { $unset: { assignedMentorId: 1 } }
