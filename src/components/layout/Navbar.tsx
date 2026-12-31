@@ -13,11 +13,13 @@ import { useMounted } from "@/lib/use-mounted";
 import { clearOfflinePages } from "@/components/pwa/offline-cache";
 import { useTrackAction } from "@/components/tracks/useTrackAction";
 
+// The bar has room for three links on a tablet. The rest join as it widens, and the footer always has them.
 const NAV_LINKS = [
-  { href: "/paths", key: "paths" },
-  { href: "/library", key: "library" },
-  { href: "/mentor", key: "mentor" },
-  { href: "/contact", key: "contact" },
+  { href: "/paths", key: "paths", show: "flex" },
+  { href: "/library", key: "library", show: "flex" },
+  { href: "/talk", key: "talk", show: "flex" },
+  { href: "/mentor", key: "mentor", show: "hidden lg:flex" },
+  { href: "/contact", key: "contact", show: "hidden xl:flex" },
 ] as const;
 
 function isActive(pathname: string, href: string) {
@@ -60,7 +62,7 @@ export function Navbar() {
   return (
     <nav className="sticky top-0 z-40 h-16 border-b border-rule bg-page/85 backdrop-blur-md supports-[backdrop-filter]:bg-page/75">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex h-full items-center gap-4 md:gap-6 lg:gap-8">
+        <div className="flex h-full items-center gap-4 lg:gap-6">
           <Link href="/" className="flex min-h-11 items-center gap-2.5 whitespace-nowrap text-[19px] font-semibold text-ink">
             <BrandMark />
             <span className="max-sm:sr-only">{t("wordmark")}</span>
@@ -74,7 +76,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex h-10 items-center rounded-full px-3.5 text-[0.9375rem] font-medium transition-colors duration-150 ${
+                  className={`${link.show} h-10 items-center whitespace-nowrap rounded-full px-3 text-[0.9375rem] font-medium transition-colors duration-150 ${
                     active
                       ? "bg-wash text-ink"
                       : "text-ink-2 hover:bg-wash hover:text-ink"
@@ -104,7 +106,7 @@ export function Navbar() {
             <>
               <Link
                 href="/journey"
-                className="hidden h-11 items-center whitespace-nowrap rounded-full px-4 text-[0.9375rem] font-medium text-ink-2 transition-colors duration-150 hover:bg-wash hover:text-ink md:inline-flex"
+                className="hidden h-11 items-center whitespace-nowrap rounded-full px-4 text-[0.9375rem] font-medium text-ink-2 transition-colors duration-150 hover:bg-wash hover:text-ink lg:inline-flex"
               >
                 {t("myJourney")}
               </Link>

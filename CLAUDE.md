@@ -53,6 +53,7 @@ Public routes allow unauthenticated browsing. Auth required for progress, bookma
 - **Quiz**: per-lesson, questions with per-locale text + options + explanations
 - **Story**: revert story for the public site; personName/title/excerpt/content per-locale, optional video (youtube/upload), featured/published/order
 - **MentorRequest**: revertId (User ref), optional mentorId, status (pending/assigned/rejected), message, adminNote
+- **HelpRequest**: request from a visitor, no account needed; `kind` (`islam|talk|kit|mentor`), status (`new|in_progress|done`), contact details, adminNote, optional mentorId. **LaunchInfo**: one document with the Sunday class and kit details. Both live in the `mentorrequests` collection with a `kind` field, because the shared cluster is at its collection limit. `MentorRequest` queries skip documents that have a `kind`, but its aggregates do not, so match on `kind` there.
 - **MentorApplication**: a Muslim volunteering as a mentor; status pending/approved/declined, approve sets `userType: "mentor"`
 
 ## Project-Specific Pitfalls
@@ -67,7 +68,8 @@ Public routes allow unauthenticated browsing. Auth required for progress, bookma
 ## Learner Experience
 - Vocabulary shown to learners: Paths have Steps (the `Module` model) which have Lessons; Library (the `Topic` model); Knowledge check (the `Quiz` model); Saved (bookmarks); My journey (`/journey`); Talk to a mentor (`/mentor`). Old routes redirect in `next.config.ts`.
 - Tracks (Omar, 2026-10-24): the home asks "Where are you today?" with three cards and nothing else in the hero. `curious` -> `/curious` (path `discover-islam`), `new` -> the level check `/start`, `muslim` -> `/muslim` (`growing-deeper`, `walk-with-a-new-muslim`, and the volunteer form `/mentor/volunteer`). Definitions in `src/lib/tracks.ts`; guests keep the choice in localStorage `bd.track`, `TrackSync` copies it to the account. Stage chips and stage colors show only on staged paths.
-- Public forms (register, contact, forgot password) go through `src/lib/bot-guard.ts`: honeypot, minimum fill time, and Cloudflare Turnstile when `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` are both set.
+- Requests without an account: `/talk` (accept Islam or talk privately), `/welcome-kit`, `/sunday-class`, and the guest form on `/mentor`. All forms use `src/components/requests/HelpForm.tsx` and post to `/api/requests`. Notice emails say only which kind of request arrived, never who sent it. Class and kit facts come from Admin > Sunday Class and Kit; never hardcode them.
+- Public forms (register, contact, forgot password, requests) go through `src/lib/bot-guard.ts`: honeypot, minimum fill time, and Cloudflare Turnstile when `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` are both set.
 - Level check at `/start`: scoring in `src/lib/placement.ts` (the server recomputes on save); guests keep the result in localStorage (`bd.placement`), `PlacementSync` copies it to the account after sign-in.
 - Path outlines, recommendations, and learner state: `src/lib/learning.ts` (server) and `src/lib/learning-types.ts` (client-safe types plus `pickRecommendedPath`).
 - Lesson content renders on the server through `src/components/lesson/LessonContent.tsx`; interactive blocks (`phraseCard`, `stepList`, `quickCheck`, `keyPoint`, plus the visual blocks `breakdown`, `compare`, `flow`, `timeline`, `facts`, `scenario`, and the collapsible `more`) are defined in `src/lib/lesson-blocks.ts`, rendered from `src/components/lesson/blocks/`, and edited in the admin TipTap editor. Lesson JSON shapes are checked by the importer.
@@ -84,4 +86,4 @@ Public routes allow unauthenticated browsing. Auth required for progress, bookma
 - Admin panel keeps its older slate/primary styling.
 
 ## Admin Panel
-Sidebar: Dashboard, Topics, Learning Paths, Modules, Lessons, Quizzes, Stories, Mentorship, Reports (learner lesson feedback), Users, System Users (super_admin only). See `src/components/admin/AdminSidebar.tsx`.
+Sidebar: Dashboard, Topics, Learning Paths, Modules, Lessons, Quizzes, Stories, Requests (private requests from visitors), Mentorship, Sunday Class and Kit, Reports (learner lesson feedback), Users, System Users (super_admin only). See `src/components/admin/AdminSidebar.tsx`.

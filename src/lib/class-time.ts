@@ -58,3 +58,16 @@ export function nextSundayClass(slot: ClassSlot, now: number): { start: number; 
   const coming = at(days);
   return coming.end > now ? coming : at(days + 7);
 }
+
+export function classHours(slot: ClassSlot, locale: string): { start: string; end: string; zone: string } {
+  const { start, end } = nextSundayClass(slot, Date.now());
+  const clock = new Intl.DateTimeFormat(locale, {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: slot.timeZone,
+  });
+  const zone = new Intl.DateTimeFormat(locale, { timeZone: slot.timeZone, timeZoneName: "longGeneric" })
+    .formatToParts(start)
+    .find((part) => part.type === "timeZoneName")?.value;
+  return { start: clock.format(start), end: clock.format(end), zone: zone ?? slot.timeZone };
+}

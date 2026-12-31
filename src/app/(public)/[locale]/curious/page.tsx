@@ -45,7 +45,7 @@ export default async function CuriousPage({ params }: { params: Params }) {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
       <PageBanner title={t("curious.title")} lead={t("curiousPage.lead")} art="lib-questions" tone="sky">
-        <CuriousActions guestPath={guestPath} askLabel={t("ask")} />
+        <CuriousActions guestPath={guestPath} askLabel={t("ask")} talkLabel={t("talk")} />
       </PageBanner>
       <CuriousOutline guestPath={guestPath} />
     </div>

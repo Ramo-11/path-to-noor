@@ -14,7 +14,10 @@ export function Footer() {
   const links = [
     { href: "/paths", label: t("paths") },
     { href: "/library", label: t("library") },
+    { href: "/talk", label: t("talk") },
     { href: "/mentor", label: t("mentor") },
+    { href: "/sunday-class", label: t("sundayClass") },
+    { href: "/welcome-kit", label: t("welcomeKit") },
     { href: "/contact", label: t("contact") },
     { href: "/privacy", label: t("privacy") },
     { href: "/terms", label: t("terms") },

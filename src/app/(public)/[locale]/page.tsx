@@ -15,6 +15,7 @@ import {
 } from "@/components/placement/recommendations";
 import { HomeHero, HomeMentor } from "@/components/home/HomePersonal";
 import { HomeHowItWorks, HomePaths } from "@/components/home/HomeMember";
+import { TalkBand } from "@/components/home/TalkBand";
 import { Stories } from "@/components/home/Stories";
 import { toStoryView, type StoryView } from "@/components/home/story-view";
 import { pageAlternates } from "@/lib/page-alternates";
@@ -79,6 +80,7 @@ export default async function HomePage({ params }: PageProps) {
   return (
     <>
       <HomeHero candidates={candidates} views={views} />
+      <TalkBand />
       <HomeHowItWorks />
       <HomePaths paths={outlines} />
       <HomeMentor />

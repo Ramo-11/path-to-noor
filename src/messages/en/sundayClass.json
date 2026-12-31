@@ -1,0 +1,14 @@
+{
+  "metaTitle": "Sunday class",
+  "metaDescription": "The weekly Basmet Dawah Sunday class: when it is and how to join.",
+  "title": "Sunday class",
+  "lead": "Learn together with others, every week.",
+  "everySunday": "Every Sunday",
+  "nextInYourTime": "Next class in your time: {when}",
+  "where": "Where",
+  "join": "Join the class",
+  "notPostedTitle": "The time is not posted yet",
+  "notPostedBody": "Ask us and we will tell you when the class meets and how to join.",
+  "ask": "Ask about the class",
+  "hours": "{start} to {end} ({zone})"
+}

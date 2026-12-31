@@ -38,6 +38,7 @@ export default async function PrivacyPolicyPage({
         t("privacy.collectItem3"),
         t("privacy.collectItem4"),
         t("privacy.collectItem5"),
+        t("privacy.collectItem6"),
       ],
     },
     {
@@ -60,7 +61,12 @@ export default async function PrivacyPolicyPage({
       id: "rights",
       title: t("privacy.rightsTitle"),
       content: t("privacy.rightsIntro"),
-      items: [t("privacy.rightsItem1"), t("privacy.rightsItem2"), t("privacy.rightsItem3")],
+      items: [
+        t("privacy.rightsItem1"),
+        t("privacy.rightsItem2"),
+        t("privacy.rightsItem3"),
+        t("privacy.rightsItem4"),
+      ],
     },
     { id: "changes", title: t("privacy.changesTitle"), content: t("privacy.changesText") },
     { id: "contact", title: t("privacy.contactTitle"), content: t("privacy.contactText") },
@@ -69,7 +75,7 @@ export default async function PrivacyPolicyPage({
   return (
     <LegalLayout
       title={t("privacyTitle")}
-      lastUpdated={t("lastUpdated", { date: t("updateDate") })}
+      lastUpdated={t("lastUpdated", { date: t("privacyUpdateDate") })}
       contentsLabel={t("contents")}
       sections={sections}
     />

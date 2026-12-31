@@ -10,8 +10,7 @@
   "step1": "Cuéntanos qué buscas, si quieres.",
   "step2": "Te emparejamos con un mentor que se ajuste.",
   "step3": "Tu mentor te escribe para comenzar la conversación.",
-  "signInCta": "Inicia sesión para solicitar un mentor",
-  "createAccountCta": "Crea una cuenta gratis",
+  "signInCta": "Inicia sesión",
   "onboardingPrompt": "Termina de configurar tu cuenta antes de solicitar un mentor.",
   "finishOnboarding": "Termina de configurar tu cuenta",
   "loading": "Cargando",
@@ -44,5 +43,7 @@
   "errorInvalid": "Revisa tu mensaje e inténtalo de nuevo.",
   "volunteerPromptTitle": "La mentoría es para nuevos musulmanes",
   "volunteerPromptBody": "Si eres musulmán y quieres ayudar a alguien nuevo, puedes ofrecerte como mentor.",
-  "volunteerLink": "Ofrécete como mentor"
+  "volunteerLink": "Ofrécete como mentor",
+  "guestFormTitle": "Pide un mentor",
+  "haveAccount": "¿Ya tienes una cuenta?"
 }

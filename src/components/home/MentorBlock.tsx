@@ -6,7 +6,7 @@ import { HomeSection } from "./HomeSection";
 type MentorChoice = "contact" | "request" | "volunteer";
 
 const MENTOR_HREF: Record<MentorChoice, string> = {
-  contact: "/contact?topic=mentor",
+  contact: "/mentor",
   request: "/mentor",
   volunteer: "/mentor/volunteer",
 };
@@ -22,6 +22,10 @@ export function MentorBlock({ mentorChoice = "contact" }: { mentorChoice?: Mento
       title: t(`${mentorChoice}.title`),
       line: t(`${mentorChoice}.line`),
     },
+    { key: "class", href: "/sunday-class", title: t("class.title"), line: t("class.line") },
+    ...(mentorChoice === "volunteer"
+      ? []
+      : [{ key: "kit", href: "/welcome-kit", title: t("kit.title"), line: t("kit.line") }]),
   ];
 
   return (

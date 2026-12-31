@@ -81,6 +81,14 @@
     "volunteer": {
       "title": "Want to volunteer as a mentor?",
       "line": "Walk beside someone new to Islam."
+    },
+    "class": {
+      "title": "Join the Sunday class",
+      "line": "See when it is and how to join."
+    },
+    "kit": {
+      "title": "Need a Quran or welcome kit?",
+      "line": "Ask our team for one."
     }
   }
 }

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { Button } from "@/components/primer/Button";
+import { Link } from "@/i18n/navigation";
+import { GuestMentorForm } from "@/components/requests/GuestMentorForm";
 
 const STEP_STYLES = [
   { tint: "bg-stage1-tint", mark: "bg-stage1 text-on-stage1" },
@@ -34,13 +35,15 @@ export async function GuestIntro() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-4">
-        <Button href="/login" variant="primary" size="lg">
-          {t("signInCta")}
-        </Button>
-        <Button href="/register" variant="secondary" size="lg">
-          {t("createAccountCta")}
-        </Button>
+      <div className="max-w-2xl">
+        <h2 className="text-heading font-semibold">{t("guestFormTitle")}</h2>
+        <p className="mt-1 mb-6 text-ink-2">
+          {t("haveAccount")}{" "}
+          <Link href="/login" className="font-medium text-primary underline underline-offset-2">
+            {t("signInCta")}
+          </Link>
+        </p>
+        <GuestMentorForm />
       </div>
     </div>
   );

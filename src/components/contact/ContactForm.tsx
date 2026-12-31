@@ -215,16 +215,10 @@ export function ContactForm() {
           ) : null}
           {topic === "mentor" ? (
             <p className="mt-1.5 text-meta text-ink-3">
-              {status === "authenticated" ? (
-                <>
-                  {t("mentorHintSignedIn")}{" "}
-                  <Link href="/mentor" className="font-medium text-primary underline underline-offset-2">
-                    {t("mentorHintLink")}
-                  </Link>
-                </>
-              ) : (
-                t("mentorHintGuest")
-              )}
+              {t(status === "authenticated" ? "mentorHintSignedIn" : "mentorHintGuest")}{" "}
+              <Link href="/mentor" className="font-medium text-primary underline underline-offset-2">
+                {t("mentorHintLink")}
+              </Link>
             </p>
           ) : null}
         </div>

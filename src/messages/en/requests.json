@@ -1,0 +1,94 @@
+{
+  "intentLabel": "What would you like?",
+  "intent": {
+    "islam": "I want to accept Islam",
+    "talk": "I want to talk with someone"
+  },
+  "callYouLabel": "What should we call you?",
+  "callYouHint": "A first name or a nickname is fine.",
+  "callYouError": "Enter a name we can use.",
+  "nameLabel": "Your name",
+  "nameError": "Enter your name.",
+  "methodLabel": "How should we reach you?",
+  "method": {
+    "email": "Email",
+    "call": "Phone call",
+    "text": "Text message"
+  },
+  "emailLabel": "Your email",
+  "emailError": "Enter a valid email address, like name@example.com.",
+  "phoneLabel": "Your phone number",
+  "phoneHint": "Include the country code if you are outside the United States.",
+  "phoneError": "Enter a phone number with 7 to 15 digits.",
+  "speakWithLabel": "Who would you like to talk with?",
+  "speakWith": {
+    "any": "Either is fine",
+    "man": "A man",
+    "woman": "A woman"
+  },
+  "talkMessageLabel": "Anything we should know? (optional)",
+  "talkMessageHint": "For example, a good time to reach you, or if we should not leave a message.",
+  "mentorMessageHint": "Anything that helps us match you well. Your mentor will see this too.",
+  "itemsLabel": "What would you like to ask for?",
+  "items": {
+    "quran": "A Quran",
+    "kit": "A welcome kit"
+  },
+  "itemsError": "Choose at least one.",
+  "readingLanguageLabel": "Which language do you read best? (optional)",
+  "cityLabel": "City",
+  "cityError": "Enter your city.",
+  "countryLabel": "Country",
+  "countryError": "Enter your country.",
+  "addressLabel": "Mailing address (optional)",
+  "addressHint": "You can leave this empty. We will ask if we need it.",
+  "kitMessageLabel": "Anything else? (optional)",
+  "chooseOne": "Choose one.",
+  "sendPrivately": "Send privately",
+  "sendRequest": "Send my request",
+  "privacyNote": "Only our team reads this.",
+  "privacyNoteMentor": "Only our team and your mentor read this.",
+  "privacyLink": "How we protect your information",
+  "successTitle": "We have your request",
+  "talkSuccess": "Thank you for trusting us. Someone from our team will reach out the way you chose.",
+  "mentorSuccess": "We will look for a mentor who fits, and they will email you.",
+  "kitSuccess": "We will email you about what we can send.",
+  "errorRateLimit": "You have sent several requests already. Please try again later, or email admin@basmetdawah.org.",
+  "errorVerification": "We could not confirm you are a person. Please try again.",
+  "errorClosed": "We are not taking these requests right now.",
+  "errorInvalid": "Something in the form was not accepted. Please check your answers and try again.",
+  "errorServer": "Your request was not sent. What you wrote is still here, so please try again.",
+  "dialog": {
+    "title": "Not sent yet",
+    "lead": "A few things need your attention. Nothing you wrote is lost.",
+    "goToFirst": "Take me to the first one",
+    "ok": "OK"
+  },
+  "talkPage": {
+    "metaTitle": "Accept Islam or talk privately",
+    "metaDescription": "Ready to accept Islam, or want to talk with someone privately? Tell us how to reach you.",
+    "title": "Accept Islam, or talk with someone privately",
+    "lead": "Tell us how to reach you. You do not need an account.",
+    "nextTitle": "What happens next",
+    "next1": "Someone from our team reads your note.",
+    "next2": "They contact you the way you chose.",
+    "readLink": "Read about becoming Muslim"
+  },
+  "kitPage": {
+    "metaTitle": "Ask for a Quran or welcome kit",
+    "metaDescription": "Ask the Basmet Dawah team for a Quran or a welcome kit. You do not need an account.",
+    "title": "Ask for a Quran or welcome kit",
+    "lead": "Tell us what you would like and where you are.",
+    "nextTitle": "What happens next",
+    "next1": "Our team reads your request.",
+    "next2": "We email you about what we can send.",
+    "closedTitle": "Requests are paused",
+    "closedBody": "We are not taking requests right now. You can still ask us a question.",
+    "ask": "Ask a question"
+  },
+  "band": {
+    "title": "Want to accept Islam, or talk with someone?",
+    "line": "It is private, and there is no pressure.",
+    "cta": "Talk with us privately"
+  }
+}

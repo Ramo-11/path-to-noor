@@ -1,0 +1,94 @@
+{
+  "intentLabel": "¿Qué te gustaría?",
+  "intent": {
+    "islam": "Quiero abrazar el islam",
+    "talk": "Quiero hablar con alguien"
+  },
+  "callYouLabel": "¿Cómo te llamamos?",
+  "callYouHint": "Basta con un nombre o un apodo.",
+  "callYouError": "Escribe un nombre que podamos usar.",
+  "nameLabel": "Tu nombre",
+  "nameError": "Escribe tu nombre.",
+  "methodLabel": "¿Cómo te contactamos?",
+  "method": {
+    "email": "Correo",
+    "call": "Llamada",
+    "text": "Mensaje de texto"
+  },
+  "emailLabel": "Tu correo electrónico",
+  "emailError": "Escribe un correo válido, como nombre@example.com.",
+  "phoneLabel": "Tu número de teléfono",
+  "phoneHint": "Incluye el código de país si estás fuera de Estados Unidos.",
+  "phoneError": "Escribe un número de teléfono de 7 a 15 dígitos.",
+  "speakWithLabel": "¿Con quién prefieres hablar?",
+  "speakWith": {
+    "any": "Me da igual",
+    "man": "Un hombre",
+    "woman": "Una mujer"
+  },
+  "talkMessageLabel": "¿Algo que debamos saber? (opcional)",
+  "talkMessageHint": "Por ejemplo, un buen momento para contactarte, o si no debemos dejar un mensaje.",
+  "mentorMessageHint": "Cualquier cosa que nos ayude a emparejarte bien. Tu mentor también lo verá.",
+  "itemsLabel": "¿Qué te gustaría pedir?",
+  "items": {
+    "quran": "Un Corán",
+    "kit": "Un paquete de bienvenida"
+  },
+  "itemsError": "Elige al menos una opción.",
+  "readingLanguageLabel": "¿En qué idioma lees mejor? (opcional)",
+  "cityLabel": "Ciudad",
+  "cityError": "Escribe tu ciudad.",
+  "countryLabel": "País",
+  "countryError": "Escribe tu país.",
+  "addressLabel": "Dirección postal (opcional)",
+  "addressHint": "Puedes dejarla vacía. Te la pediremos si la necesitamos.",
+  "kitMessageLabel": "¿Algo más? (opcional)",
+  "chooseOne": "Elige una opción.",
+  "sendPrivately": "Enviar en privado",
+  "sendRequest": "Enviar mi solicitud",
+  "privacyNote": "Solo nuestro equipo lee esto.",
+  "privacyNoteMentor": "Solo tu mentor y nuestro equipo leen esto.",
+  "privacyLink": "Cómo protegemos tu información",
+  "successTitle": "Recibimos tu solicitud",
+  "talkSuccess": "Gracias por confiar en nosotros. Alguien de nuestro equipo te contactará de la forma que elegiste.",
+  "mentorSuccess": "Buscaremos un mentor adecuado para ti y te escribirá por correo.",
+  "kitSuccess": "Te escribiremos por correo sobre lo que podemos enviar.",
+  "errorRateLimit": "Ya enviaste varias solicitudes. Inténtalo más tarde o escribe a admin@basmetdawah.org.",
+  "errorVerification": "No pudimos confirmar que eres una persona. Inténtalo de nuevo.",
+  "errorClosed": "No estamos recibiendo estas solicitudes en este momento.",
+  "errorInvalid": "Algo en el formulario no fue aceptado. Revisa tus respuestas e inténtalo de nuevo.",
+  "errorServer": "Tu solicitud no se envió. Lo que escribiste sigue aquí, así que inténtalo de nuevo.",
+  "dialog": {
+    "title": "Aún no se ha enviado",
+    "lead": "Hay algunas cosas por revisar. No se perdió nada de lo que escribiste.",
+    "goToFirst": "Llévame a la primera",
+    "ok": "Aceptar"
+  },
+  "talkPage": {
+    "metaTitle": "Abraza el islam o habla en privado",
+    "metaDescription": "¿Quieres abrazar el islam o hablar con alguien en privado? Dinos cómo contactarte.",
+    "title": "Abraza el islam, o habla con alguien en privado",
+    "lead": "Dinos cómo contactarte. No necesitas una cuenta.",
+    "nextTitle": "Qué pasa después",
+    "next1": "Alguien de nuestro equipo lee tu mensaje.",
+    "next2": "Te contacta de la forma que elegiste.",
+    "readLink": "Lee sobre cómo hacerse musulmán"
+  },
+  "kitPage": {
+    "metaTitle": "Pide un Corán o un paquete de bienvenida",
+    "metaDescription": "Pide al equipo de Basmet Dawah un Corán o un paquete de bienvenida. No necesitas una cuenta.",
+    "title": "Pide un Corán o un paquete de bienvenida",
+    "lead": "Dinos qué te gustaría y dónde estás.",
+    "nextTitle": "Qué pasa después",
+    "next1": "Nuestro equipo lee tu solicitud.",
+    "next2": "Te escribimos por correo sobre lo que podemos enviar.",
+    "closedTitle": "Las solicitudes están en pausa",
+    "closedBody": "No estamos recibiendo solicitudes en este momento. Aún puedes hacernos una pregunta.",
+    "ask": "Hacer una pregunta"
+  },
+  "band": {
+    "title": "¿Quieres abrazar el islam o hablar con alguien?",
+    "line": "Es privado y sin presión.",
+    "cta": "Habla con nosotros en privado"
+  }
+}

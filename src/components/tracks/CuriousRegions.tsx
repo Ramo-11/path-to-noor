@@ -16,7 +16,7 @@ interface CuriousProps {
   guestPath: PathOutline | null;
 }
 
-export function CuriousActions({ guestPath, askLabel }: CuriousProps & { askLabel: string }) {
+export function CuriousActions({ guestPath, askLabel, talkLabel }: CuriousProps & { askLabel: string; talkLabel: string }) {
   const { status, me } = useLearner();
   const signedIn = status === "signedIn" && me !== null;
   const path = signedIn ? readyPath(me.paths, CURIOUS_PATH_SLUG) : guestPath;
@@ -37,6 +37,9 @@ export function CuriousActions({ guestPath, askLabel }: CuriousProps & { askLabe
       <div className={`flex flex-col items-start gap-1 ${spaced ? "mt-5" : ""}`}>
         <Button href="/contact?topic=question" variant="quiet">
           {askLabel}
+        </Button>
+        <Button href="/talk" variant="quiet">
+          {talkLabel}
         </Button>
         <ChangeTrack variant="notYou" />
       </div>

@@ -137,6 +137,24 @@ Each quiz is attached to a specific lesson. Quizzes have multiple questions, eac
 
 View all registered users. Shows their name, email, role, active status, preferred language, and join date. Users register themselves through the public site — you can view them here but user creation is handled via the public registration or Google OAuth.
 
+### Requests
+`/admin/requests`
+
+Private requests sent from the public site by people who may not have an account: accepting Islam, a private talk, a Quran or welcome kit, or a mentor. Only admins can open this page.
+
+- Filter by type and status. The page opens on everything not done yet.
+- Set the status, and keep a team note that the visitor never sees.
+- For a mentor request, pick a mentor and save. The mentor gets an email and then sees the person's name, email and message.
+- Delete a request once you no longer need it. This cannot be undone.
+
+### Sunday Class and Kit
+`/admin/sunday-class`
+
+What visitors see on the Sunday class and welcome kit pages.
+
+- Class start time, length, time zone, place, joining link and a note in each language. With no start time, the page says the time is not posted yet.
+- Turn kit requests on or off, and use the note to say what the kit includes and where it is sent.
+
 ---
 
 ## Content Workflow

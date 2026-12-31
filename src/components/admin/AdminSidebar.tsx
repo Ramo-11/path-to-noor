@@ -17,6 +17,8 @@ import {
   Handshake,
   Heart,
   Flag,
+  Inbox,
+  CalendarDays,
   type LucideIcon,
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
@@ -36,7 +38,9 @@ const navItems: NavItem[] = [
   { href: "/admin/lessons", label: "Lessons", icon: GraduationCap },
   { href: "/admin/quizzes", label: "Quizzes", icon: HelpCircle },
   { href: "/admin/stories", label: "Stories", icon: Heart },
+  { href: "/admin/requests", label: "Requests", icon: Inbox },
   { href: "/admin/mentorship", label: "Mentorship", icon: Handshake },
+  { href: "/admin/sunday-class", label: "Sunday Class and Kit", icon: CalendarDays },
   { href: "/admin/reports", label: "Reports", icon: Flag },
   { href: "/admin/users", label: "Users", icon: Users },
   { href: "/admin/system-users", label: "System Users", icon: ShieldCheck, superAdminOnly: true },
