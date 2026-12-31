@@ -164,7 +164,7 @@ export default function RegisterPage() {
           })}
         </p>
 
-        <Turnstile onToken={setToken} resetKey={resetKey} />
+        <Turnstile action="register" onToken={setToken} resetKey={resetKey} />
 
         {error ? <Notice tone="error">{error}</Notice> : null}
 

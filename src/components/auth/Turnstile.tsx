@@ -40,11 +40,12 @@ function loadScript(): Promise<void> {
 }
 
 interface TurnstileProps {
+  action: string;
   onToken: (token: string | null) => void;
   resetKey?: number;
 }
 
-export function Turnstile({ onToken, resetKey = 0 }: TurnstileProps) {
+export function Turnstile({ action, onToken, resetKey = 0 }: TurnstileProps) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const hostRef = useRef<HTMLDivElement>(null);
@@ -64,6 +65,7 @@ export function Turnstile({ onToken, resetKey = 0 }: TurnstileProps) {
         const dark = document.documentElement.classList.contains("dark");
         widgetRef.current = window.turnstile.render(hostRef.current, {
           sitekey: SITE_KEY,
+          action,
           theme: dark ? "dark" : "light",
           language: locale,
           callback: (token: string) => onTokenRef.current(token),
@@ -84,7 +86,7 @@ export function Turnstile({ onToken, resetKey = 0 }: TurnstileProps) {
       if (widgetRef.current && window.turnstile) window.turnstile.remove(widgetRef.current);
       widgetRef.current = null;
     };
-  }, [locale]);
+  }, [action, locale]);
 
   useEffect(() => {
     if (resetKey > 0 && widgetRef.current && window.turnstile) {

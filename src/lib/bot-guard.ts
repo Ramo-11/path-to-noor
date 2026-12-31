@@ -4,6 +4,8 @@ const MIN_FILL_MS = 2000;
 const MAX_FILL_MS = 24 * 60 * 60 * 1000;
 const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
+const SITE_HOSTS = new Set(["basmetdawah.org", "www.basmetdawah.org"]);
+
 export type BotVerdict = "ok" | "bot" | "challenge_failed";
 
 function clean(value: string | undefined): string {
@@ -14,7 +16,7 @@ export function turnstileActive(): boolean {
   return clean(process.env.TURNSTILE_SECRET_KEY) !== "" && clean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) !== "";
 }
 
-async function verifyTurnstile(token: unknown, ip: string): Promise<boolean> {
+async function verifyTurnstile(token: unknown, ip: string, action: string): Promise<boolean> {
   if (typeof token !== "string" || token.length < 5 || token.length > 4096) return false;
   const form = new URLSearchParams();
   form.set("secret", clean(process.env.TURNSTILE_SECRET_KEY));
@@ -27,8 +29,14 @@ async function verifyTurnstile(token: unknown, ip: string): Promise<boolean> {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return false;
-    const json = (await res.json().catch(() => null)) as { success?: boolean } | null;
-    return json?.success === true;
+    const json = (await res.json().catch(() => null)) as {
+      success?: boolean;
+      action?: string;
+      hostname?: string;
+    } | null;
+    if (json?.success !== true) return false;
+    if (process.env.NODE_ENV !== "production") return true;
+    return json.action === action && SITE_HOSTS.has(json.hostname ?? "");
   } catch {
     return false;
   }
@@ -59,7 +67,7 @@ export async function checkBot(
   }
 
   if (turnstileActive()) {
-    const ok = await verifyTurnstile(data.turnstileToken, ip);
+    const ok = await verifyTurnstile(data.turnstileToken, ip, route);
     if (!ok) {
       console.warn(`[bot-guard] ${route} turnstile failed ip=${ip}`);
       return "challenge_failed";

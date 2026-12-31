@@ -88,7 +88,7 @@ export default function ForgotPasswordPage() {
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <Turnstile onToken={setToken} resetKey={resetKey} />
+        <Turnstile action="forgot-password" onToken={setToken} resetKey={resetKey} />
 
         {error ? <Notice tone="error">{error}</Notice> : null}
 

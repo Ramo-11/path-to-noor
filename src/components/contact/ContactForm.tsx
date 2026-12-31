@@ -252,7 +252,7 @@ export function ContactForm() {
           }}
         />
 
-        <Turnstile onToken={setToken} resetKey={resetKey} />
+        <Turnstile action="contact" onToken={setToken} resetKey={resetKey} />
 
         {error ? (
           <Notice tone="error">

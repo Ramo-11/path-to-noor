@@ -116,7 +116,7 @@ export function HelpForm({ kind, fields, issues, submitLabel, successBody, child
       <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
         <Honeypot value={website} onChange={setWebsite} />
         {children(errorFor)}
-        <Turnstile onToken={setToken} resetKey={resetKey} />
+        <Turnstile action="help-request" onToken={setToken} resetKey={resetKey} />
         <div className="flex flex-col items-start gap-3">
           <Button type="submit" size="lg" loading={sending} disabled={sending || (turnstileEnabled && !token)}>
             {submitLabel}
