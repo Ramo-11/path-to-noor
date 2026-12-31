@@ -65,6 +65,24 @@ Go to **http://localhost:3000/admin/login** and sign in with the email/password 
 
 Once logged in at `/admin`, you'll see a sidebar with these sections:
 
+### Dashboard
+`/admin`
+
+Shows what is waiting for the team, how new Muslims are doing, and the newest registrations. The numbers in the sidebar show how many items are waiting on each page.
+
+### Progress
+`/admin/learners`
+
+One row per learner: main path, lessons done, last active, and mentor. Filter by active, gone quiet (14 days), not started (7 days), or waiting for a mentor.
+
+### Messages
+`/admin/messages`
+
+Everything sent through the contact form. Reply by email, then mark it answered.
+
+### Notification emails
+New messages, mentor requests, volunteer applications, and visitor requests are emailed to admin@basmetdawah.org. To send them to someone else too, a super admin opens System Users, edits that person, and turns on notification emails.
+
 ### Topics
 `/admin/topics`
 

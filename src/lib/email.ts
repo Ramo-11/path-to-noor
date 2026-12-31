@@ -1,4 +1,6 @@
 import { Resend } from "resend";
+import { connectDB } from "@/db/connection";
+import { User } from "@/db/models/User";
 import type { HelpKind } from "@/lib/help-request-types";
 
 function getResend(): Resend | null {
@@ -124,6 +126,25 @@ const COPY: Record<Locale, Copy> = {
     footer: "Basmet Dawah | Una plataforma guiada para nuevos musulmanes",
   },
 };
+
+const ADMIN_INBOX = "admin@basmetdawah.org";
+
+async function noticeRecipients(): Promise<string[]> {
+  try {
+    await connectDB();
+    const admins = await User.find({
+      role: { $in: ["admin", "super_admin"] },
+      isActive: true,
+      emailNotices: true,
+    })
+      .select("email")
+      .lean();
+    return [...new Set([ADMIN_INBOX, ...admins.map((a) => a.email)])];
+  } catch (error) {
+    console.error("[Email] Could not load notice recipients:", error);
+    return [ADMIN_INBOX];
+  }
+}
 
 function fromAddress(): string {
   return process.env.RESEND_FROM || "Basmet Dawah <noreply@basmetdawah.com>";
@@ -258,14 +279,13 @@ interface ContactFormData {
   message: string;
 }
 
-export async function sendContactFormEmail(data: ContactFormData): Promise<void> {
+export async function sendContactFormEmail(data: ContactFormData): Promise<boolean> {
   const resend = getResend();
   const from = process.env.RESEND_FROM || "Basmet Dawah <noreply@basmetdawah.com>";
-  const to = "admin@basmetdawah.org";
 
   if (!resend) {
-    console.warn("[Email] Resend not configured. Contact form from:", data.email, "Subject:", data.subject);
-    return;
+    console.warn("[Email] Resend not configured. Contact form email not sent.");
+    return false;
   }
 
   const escapedName = escapeHtml(data.name);
@@ -307,7 +327,7 @@ export async function sendContactFormEmail(data: ContactFormData): Promise<void>
 
   const { error } = await resend.emails.send({
     from,
-    to,
+    to: await noticeRecipients(),
     replyTo: data.email,
     subject: `[Contact] ${data.subject}`,
     html,
@@ -315,8 +335,9 @@ export async function sendContactFormEmail(data: ContactFormData): Promise<void>
 
   if (error) {
     console.error("[Email] Failed to send contact form email:", error);
-    throw new Error("Failed to send email");
+    return false;
   }
+  return true;
 }
 
 export async function sendMentorAssignmentEmail(
@@ -466,7 +487,7 @@ export async function sendAdminNotice(label: string, subject: string, html: stri
   }
   const { error } = await resend.emails.send({
     from: fromAddress(),
-    to: "admin@basmetdawah.org",
+    to: await noticeRecipients(),
     subject,
     html,
   });

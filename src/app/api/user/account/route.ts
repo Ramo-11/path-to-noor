@@ -4,6 +4,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth-config";
 import { connectDB } from "@/db/connection";
 import { User } from "@/db/models/User";
+import { ContactMessage } from "@/db/models/ContactMessage";
 import { HelpRequest } from "@/db/models/HelpRequest";
 import { MentorRequest } from "@/db/models/MentorRequest";
 import { rateLimitShared, getClientIp } from "@/lib/rate-limit";
@@ -63,6 +64,7 @@ export async function DELETE(request: NextRequest) {
 
     const userId = user._id;
     await MentorRequest.deleteMany({ revertId: userId });
+    await ContactMessage.deleteMany({ kind: "message", email: user.email });
     await MentorRequest.updateMany(
       { mentorId: userId, status: "assigned" },
       { $set: { mentorId: null, status: "pending" } }

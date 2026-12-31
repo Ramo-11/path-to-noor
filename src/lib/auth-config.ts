@@ -83,7 +83,20 @@ type FreshUser = {
   track?: string;
   preferredLanguage: string;
   emailVerified?: Date | null;
+  lastLoginAt?: Date | null;
 };
+
+const SEEN_INTERVAL_MS = 12 * 60 * 60 * 1000;
+
+async function markSeen(id: string, lastSeen?: Date | null) {
+  if (lastSeen && Date.now() - new Date(lastSeen).getTime() < SEEN_INTERVAL_MS) return;
+  try {
+    await connectDB();
+    await User.updateOne({ _id: id }, { $set: { lastLoginAt: new Date() } }, { timestamps: false });
+  } catch (error) {
+    console.error("[Auth] could not record last seen:", error);
+  }
+}
 
 function applyFresh(token: import("next-auth/jwt").JWT, dbUser: FreshUser) {
   token.id = dbUser._id.toString();
@@ -96,7 +109,7 @@ function applyFresh(token: import("next-auth/jwt").JWT, dbUser: FreshUser) {
   token.checkedAt = Date.now();
 }
 
-const FRESH_FIELDS = "role isActive userType track preferredLanguage emailVerified";
+const FRESH_FIELDS = "role isActive userType track preferredLanguage emailVerified lastLoginAt";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers,
@@ -122,7 +135,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             const dbUser = await User.findOne({ email: user.email?.toLowerCase() })
               .select(FRESH_FIELDS)
               .lean<FreshUser>();
-            if (dbUser) applyFresh(token, dbUser);
+            if (dbUser) {
+              applyFresh(token, dbUser);
+              await markSeen(dbUser._id.toString());
+            }
           } catch {
             return token;
           }
@@ -135,6 +151,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           token.verified = Boolean(user.emailIsVerified);
           token.isActive = true;
           token.checkedAt = Date.now();
+          if (user.id) await markSeen(user.id);
         }
         return token;
       }
@@ -157,6 +174,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           const dbUser = await User.findById(token.id).select(FRESH_FIELDS).lean<FreshUser>();
           if (!dbUser || !dbUser.isActive) return null;
           applyFresh(token, dbUser);
+          await markSeen(dbUser._id.toString(), dbUser.lastLoginAt);
         } catch {
           return token;
         }
