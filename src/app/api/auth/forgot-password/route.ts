@@ -49,8 +49,9 @@ export async function POST(request: NextRequest) {
       "+password +resetToken +resetTokenExpiry"
     );
 
-    if (user && user.password) {
-      // Only allow reset for credential-based accounts
+    // Google accounts have no password to reset. Someone whose invitation expired
+    // has no password and no confirmed email yet, and still needs a link.
+    if (user && (user.password || !user.emailVerified)) {
       const token = crypto.randomBytes(32).toString("hex");
       const hashedToken = crypto
         .createHash("sha256")

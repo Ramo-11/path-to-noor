@@ -8,8 +8,7 @@ import {
   Pencil,
   Trash2,
   X,
-  Eye,
-  EyeOff,
+  Mail,
   Loader2,
 } from "lucide-react";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
@@ -21,6 +20,7 @@ interface SystemUser {
   role: "admin" | "super_admin";
   isActive: boolean;
   emailNotices?: boolean;
+  invitePending?: boolean;
   createdAt: string;
 }
 
@@ -43,22 +43,20 @@ function CreateModal({
 }: {
   open: boolean;
   onClose: () => void;
-  onCreated: () => void;
+  onCreated: (email: string, emailSent: boolean) => void;
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [role, setRole] = useState<"admin" | "super_admin">("admin");
-  const [showPassword, setShowPassword] = useState(false);
+  const [emailNotices, setEmailNotices] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   function reset() {
     setName("");
     setEmail("");
-    setPassword("");
     setRole("admin");
-    setShowPassword(false);
+    setEmailNotices(false);
     setError("");
   }
 
@@ -71,7 +69,7 @@ function CreateModal({
       const res = await fetch("/api/admin/system-users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password, role }),
+        body: JSON.stringify({ name, email, role, emailNotices }),
       });
 
       const data = await res.json();
@@ -80,8 +78,8 @@ function CreateModal({
         return;
       }
 
+      onCreated(data.data.email, data.emailSent);
       reset();
-      onCreated();
       onClose();
     } catch {
       setError("An error occurred");
@@ -147,36 +145,6 @@ function CreateModal({
           </div>
 
           <div>
-            <label htmlFor="create-password" className={labelClass}>
-              Password
-            </label>
-            <div className="relative">
-              <input
-                id="create-password"
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                minLength={8}
-                placeholder="Min. 8 characters"
-                className={`${inputClass} pe-10`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute end-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? (
-                  <EyeOff className="h-4 w-4" />
-                ) : (
-                  <Eye className="h-4 w-4" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          <div>
             <label htmlFor="create-role" className={labelClass}>
               Role
             </label>
@@ -193,6 +161,26 @@ function CreateModal({
             </select>
           </div>
 
+          <div className="flex items-start gap-2">
+            <input
+              id="create-notices"
+              type="checkbox"
+              checked={emailNotices}
+              onChange={(e) => setEmailNotices(e.target.checked)}
+              className="mt-0.5 rounded border-slate-300 dark:border-slate-600 text-primary-600 focus:ring-primary-500"
+            />
+            <label
+              htmlFor="create-notices"
+              className="text-sm text-slate-700 dark:text-slate-300"
+            >
+              Email this person about new messages and requests
+            </label>
+          </div>
+
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            They get an email with a link to choose their own password. The link lasts 7 days.
+          </p>
+
           <div className="flex gap-3 pt-2">
             <button
               type="submit"
@@ -202,7 +190,7 @@ function CreateModal({
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin mx-auto" />
               ) : (
-                "Create"
+                "Send invitation"
               )}
             </button>
             <button
@@ -397,6 +385,8 @@ export default function SystemUsersPage() {
   const [editUser, setEditUser] = useState<SystemUser | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<SystemUser | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [invitingId, setInvitingId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
 
   function refreshUsers() {
     setLoading(true);
@@ -416,6 +406,36 @@ export default function SystemUsersPage() {
   useEffect(() => {
     fetchUsers();
   }, []);
+
+  function handleCreated(email: string, emailSent: boolean) {
+    setNotice(
+      emailSent
+        ? { ok: true, text: `Invitation sent to ${email}.` }
+        : {
+            ok: false,
+            text: `${email} was added, but the invitation email could not be sent. Use the envelope button to send it again.`,
+          }
+    );
+    refreshUsers();
+  }
+
+  async function handleInvite(user: SystemUser) {
+    setInvitingId(user._id);
+    setNotice(null);
+    try {
+      const res = await fetch(`/api/admin/system-users/${user._id}/invite`, { method: "POST" });
+      const data = await res.json();
+      setNotice(
+        res.ok
+          ? { ok: true, text: `Invitation sent to ${user.email}.` }
+          : { ok: false, text: data.error || "The invitation could not be sent." }
+      );
+    } catch {
+      setNotice({ ok: false, text: "The invitation could not be sent. Please try again." });
+    } finally {
+      setInvitingId(null);
+    }
+  }
 
   async function handleDelete() {
     if (!deleteTarget) return;
@@ -468,6 +488,19 @@ export default function SystemUsersPage() {
           Add User
         </button>
       </div>
+
+      {notice ? (
+        <div
+          role="status"
+          className={`mb-6 px-4 py-3 rounded-lg text-sm ${
+            notice.ok
+              ? "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400"
+              : "bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400"
+          }`}
+        >
+          {notice.text}
+        </div>
+      ) : null}
 
       {/* Table */}
       {loading ? (
@@ -532,12 +565,14 @@ export default function SystemUsersPage() {
                     <td className="px-4 py-3">
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
-                          user.isActive
+                          user.isActive && user.invitePending
+                            ? "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400"
+                            : user.isActive
                             ? "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400"
                             : "bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400"
                         }`}
                       >
-                        {user.isActive ? "Active" : "Inactive"}
+                        {!user.isActive ? "Inactive" : user.invitePending ? "Invited" : "Active"}
                       </span>
                     </td>
                     <td className="px-4 py-3">
@@ -547,6 +582,21 @@ export default function SystemUsersPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1 justify-end">
+                        {user.isActive && user.invitePending ? (
+                          <button
+                            onClick={() => handleInvite(user)}
+                            disabled={invitingId !== null}
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 disabled:opacity-50 transition-colors"
+                            title="Send a new invitation"
+                            aria-label={`Send a new invitation to ${user.name}`}
+                          >
+                            {invitingId === user._id ? (
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                              <Mail className="h-4 w-4" />
+                            )}
+                          </button>
+                        ) : null}
                         <button
                           onClick={() => setEditUser(user)}
                           className="p-1.5 rounded-lg text-slate-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-colors"
@@ -575,7 +625,7 @@ export default function SystemUsersPage() {
       <CreateModal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        onCreated={refreshUsers}
+        onCreated={handleCreated}
       />
 
       {editUser && (

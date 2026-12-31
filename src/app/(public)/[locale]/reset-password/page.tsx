@@ -14,6 +14,7 @@ function ResetPasswordForm() {
   const tAuth = useTranslations("auth");
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
+  const invited = searchParams.get("invite") === "1";
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -27,7 +28,10 @@ function ResetPasswordForm() {
       <AuthShell>
         <h1 className="text-heading font-semibold text-balance">{t("invalidToken")}</h1>
         <p className="mt-2 text-ink-2 text-pretty">{t("invalidTokenDescription")}</p>
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button href="/login" size="lg">
+            {tAuth("signIn")}
+          </Button>
           <Button href="/forgot-password" variant="quiet">
             {t("requestNewLink")}
           </Button>
@@ -39,8 +43,8 @@ function ResetPasswordForm() {
   if (success) {
     return (
       <AuthShell>
-        <h1 className="text-heading font-semibold text-balance">{t("success")}</h1>
-        <p className="mt-2 text-ink-2 text-pretty">{t("successDescription")}</p>
+        <h1 className="text-heading font-semibold text-balance">{t(invited ? "inviteSuccess" : "success")}</h1>
+        <p className="mt-2 text-ink-2 text-pretty">{t(invited ? "inviteSuccessDescription" : "successDescription")}</p>
         <div className="mt-6">
           <Button href="/login" size="lg">
             {tAuth("signIn")}
@@ -89,8 +93,8 @@ function ResetPasswordForm() {
 
   return (
     <AuthShell>
-      <h1 className="text-heading font-semibold text-balance">{t("title")}</h1>
-      <p className="mt-2 text-ink-2 text-pretty">{t("description")}</p>
+      <h1 className="text-heading font-semibold text-balance">{t(invited ? "inviteTitle" : "title")}</h1>
+      <p className="mt-2 text-ink-2 text-pretty">{t(invited ? "inviteDescription" : "description")}</p>
 
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-5" noValidate>
         <TextField
@@ -118,7 +122,7 @@ function ResetPasswordForm() {
         {error ? <Notice tone="error">{error}</Notice> : null}
 
         <Button type="submit" size="lg" fullWidth loading={loading}>
-          {t("submit")}
+          {t(invited ? "inviteSubmit" : "submit")}
         </Button>
       </form>
     </AuthShell>

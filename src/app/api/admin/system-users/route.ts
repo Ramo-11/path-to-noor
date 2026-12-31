@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import bcrypt from "bcrypt";
 import { requireSuperAdmin, isAdminSession } from "@/lib/admin-auth";
 import { connectDB } from "@/db/connection";
 import { User } from "@/db/models/User";
 import { createSystemUserSchema } from "@/lib/validations";
+import { issueAdminInvite } from "../users/_lib/shared";
 
 export async function POST(request: NextRequest) {
   const auth = await requireSuperAdmin();
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    const { name, email, password, role } = parsed.data;
+    const { name, email, role, emailNotices } = parsed.data;
 
     await connectDB();
 
@@ -29,17 +29,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const hashedPassword = await bcrypt.hash(password, 12);
-
     const user = await User.create({
-      name: name,
-      email: email,
-      password: hashedPassword,
+      name,
+      email,
       role,
       isActive: true,
       preferredLanguage: "en",
-      emailVerified: new Date(),
+      emailNotices,
     });
+
+    const emailSent = await issueAdminInvite(user._id.toString(), email, name, emailNotices);
 
     return NextResponse.json(
       {
@@ -50,11 +49,17 @@ export async function POST(request: NextRequest) {
           role: user.role,
           isActive: user.isActive,
         },
-        message: "System user created successfully",
+        emailSent,
       },
       { status: 201 }
     );
   } catch (error) {
+    if ((error as { code?: number }).code === 11000) {
+      return NextResponse.json(
+        { error: "An account with this email already exists" },
+        { status: 409 }
+      );
+    }
     console.error("[API] POST /admin/system-users error:", error);
     return NextResponse.json(
       { error: "Failed to create system user" },

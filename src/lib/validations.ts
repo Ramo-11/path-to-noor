@@ -391,8 +391,8 @@ export const verifyEmailSchema = z.object({
 export const createSystemUserSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
   email: emailSchema,
-  password: passwordSchema,
   role: z.enum(["admin", "super_admin"]),
+  emailNotices: z.boolean().default(false),
 });
 
 export const updateSystemUserSchema = z

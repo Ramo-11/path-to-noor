@@ -80,6 +80,9 @@ One row per learner: main path, lessons done, last active, and mentor. Filter by
 
 Everything sent through the contact form. Reply by email, then mark it answered.
 
+### Adding an admin
+A super admin opens System Users and chooses Add User. The person gets an email with a link to choose their own password (it lasts 7 days), then signs in at `/admin`. Until then they show as Invited, and the envelope button sends a new link.
+
 ### Notification emails
 New messages, mentor requests, volunteer applications, and visitor requests are emailed to admin@basmetdawah.org. To send them to someone else too, a super admin opens System Users, edits that person, and turns on notification emails.
 

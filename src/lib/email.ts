@@ -191,17 +191,18 @@ async function deliver(
   subject: string,
   html: string,
   link: string
-): Promise<void> {
+): Promise<boolean> {
   const resend = getResend();
   if (!resend) {
     console.warn(`[Email] Resend not configured (RESEND_API_KEY missing). ${label} for`, to, ":", link);
-    return;
+    return false;
   }
   const { error } = await resend.emails.send({ from: fromAddress(), to, subject, html });
   if (error) {
     console.error(`[Email] Failed to send ${label}:`, error);
     throw new Error("Failed to send email");
   }
+  return true;
 }
 
 export async function sendPasswordResetEmail(
@@ -243,7 +244,7 @@ export async function sendInvitationEmail(
   name: string,
   setPasswordUrl: string,
   locale?: string
-): Promise<void> {
+): Promise<boolean> {
   const l = asLocale(locale);
   const c = COPY[l];
   const html = actionEmail(
@@ -252,7 +253,36 @@ export async function sendInvitationEmail(
     name,
     setPasswordUrl
   );
-  await deliver("invitation email", to, c.inviteSubject, html, setPasswordUrl);
+  return deliver("invitation email", to, c.inviteSubject, html, setPasswordUrl);
+}
+
+export async function sendAdminInvitationEmail(
+  to: string,
+  name: string,
+  setPasswordUrl: string,
+  getsNotices: boolean
+): Promise<boolean> {
+  const notices = getsNotices
+    ? " We will also email you when a new message or request comes in."
+    : "";
+  const html = actionEmail(
+    "en",
+    {
+      title: "You are now an admin",
+      body: `The Basmet Dawah team gave you access to the admin panel. Choose your password with the button below, then sign in at basmetdawah.org/admin with this email address. This link expires in 7 days.${notices}`,
+      button: COPY.en.inviteButton,
+      ignore: COPY.en.inviteIgnore,
+    },
+    name,
+    setPasswordUrl
+  );
+  return deliver(
+    "admin invitation email",
+    to,
+    "You have been added as an admin | Basmet Dawah",
+    html,
+    setPasswordUrl
+  );
 }
 
 export async function sendAccountExistsEmail(

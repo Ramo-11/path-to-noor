@@ -4,7 +4,7 @@ import { connectDB } from "@/db/connection";
 import { User } from "@/db/models/User";
 import bcrypt from "bcrypt";
 import { updateUserSchema, adminCreateUserSchema } from "@/lib/validations";
-import { issueSetPasswordLink } from "./_lib/shared";
+import { INVITE_PENDING, issueSetPasswordLink } from "./_lib/shared";
 
 export async function GET(request: NextRequest) {
   const auth = await requireAdmin();
@@ -33,6 +33,14 @@ export async function GET(request: NextRequest) {
       .select("-progress -bookmarks -password")
       .sort({ createdAt: -1 })
       .lean();
+
+    if (roleFilter === "admins_only") {
+      const invited = await User.find({ ...filter, ...INVITE_PENDING }).select("_id").lean();
+      const pending = new Set(invited.map((u) => u._id.toString()));
+      return NextResponse.json({
+        data: users.map((u) => ({ ...u, invitePending: pending.has(u._id.toString()) })),
+      });
+    }
 
     return NextResponse.json({ data: users });
   } catch (error) {
@@ -155,7 +163,7 @@ export async function POST(request: NextRequest) {
     let emailSent = true;
     if (input.mode === "invite") {
       try {
-        await issueSetPasswordLink(
+        emailSent = await issueSetPasswordLink(
           created._id.toString(),
           input.email,
           input.name,
