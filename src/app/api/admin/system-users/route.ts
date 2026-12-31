@@ -17,16 +17,51 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    const { name, email, role, emailNotices } = parsed.data;
+    const { name, email, role, emailNotices, promoteExisting } = parsed.data;
 
     await connectDB();
 
     const existing = await User.findOne({ email });
     if (existing) {
-      return NextResponse.json(
-        { error: "An account with this email already exists" },
-        { status: 409 }
-      );
+      if (existing.role !== "user") {
+        return NextResponse.json({ error: "This person is already an admin" }, { status: 409 });
+      }
+      if (!existing.isActive) {
+        return NextResponse.json(
+          { error: "This person has an account, but it is turned off. Turn it on in Users first." },
+          { status: 409 }
+        );
+      }
+      // Anyone can register an address they do not own, so an unconfirmed account
+      // may belong to someone else and must never become an admin.
+      if (!existing.emailVerified) {
+        return NextResponse.json(
+          { error: "This person has an account but has not confirmed their email yet. They need to confirm it first." },
+          { status: 409 }
+        );
+      }
+      if (!promoteExisting) {
+        return NextResponse.json(
+          {
+            error: "This person already has an account",
+            code: "existing_account",
+            data: { name: existing.name },
+          },
+          { status: 409 }
+        );
+      }
+      const promoted = await User.findOneAndUpdate(
+        { _id: existing._id, role: "user", isActive: true, emailVerified: { $ne: null } },
+        { $set: { role, emailNotices } },
+        { new: true, runValidators: true }
+      ).select("name email role isActive");
+      if (!promoted) {
+        return NextResponse.json(
+          { error: "This account just changed. Please try again." },
+          { status: 409 }
+        );
+      }
+      return NextResponse.json({ data: promoted, promoted: true });
     }
 
     const user = await User.create({

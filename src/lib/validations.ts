@@ -393,6 +393,7 @@ export const createSystemUserSchema = z.object({
   email: emailSchema,
   role: z.enum(["admin", "super_admin"]),
   emailNotices: z.boolean().default(false),
+  promoteExisting: z.boolean().default(false),
 });
 
 export const updateSystemUserSchema = z

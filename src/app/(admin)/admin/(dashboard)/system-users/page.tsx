@@ -43,7 +43,7 @@ function CreateModal({
 }: {
   open: boolean;
   onClose: () => void;
-  onCreated: (email: string, emailSent: boolean) => void;
+  onCreated: (email: string, result: "invited" | "not_sent" | "promoted") => void;
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -51,8 +51,10 @@ function CreateModal({
   const [emailNotices, setEmailNotices] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [existingName, setExistingName] = useState<string | null>(null);
 
   function reset() {
+    setExistingName(null);
     setName("");
     setEmail("");
     setRole("admin");
@@ -69,16 +71,23 @@ function CreateModal({
       const res = await fetch("/api/admin/system-users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, role, emailNotices }),
+        body: JSON.stringify({ name, email, role, emailNotices, promoteExisting: existingName !== null }),
       });
 
       const data = await res.json();
       if (!res.ok) {
+        if (data.code === "existing_account") {
+          setExistingName(data.data.name);
+          return;
+        }
         setError(data.error || "Failed to create user");
         return;
       }
 
-      onCreated(data.data.email, data.emailSent);
+      onCreated(
+        data.data.email,
+        data.promoted ? "promoted" : data.emailSent ? "invited" : "not_sent"
+      );
       reset();
       onClose();
     } catch {
@@ -138,7 +147,10 @@ function CreateModal({
               id="create-email"
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setExistingName(null);
+              }}
               required
               className={inputClass}
             />
@@ -177,8 +189,10 @@ function CreateModal({
             </label>
           </div>
 
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            They get an email with a link to choose their own password. The link lasts 7 days.
+          <p role="status" className="text-sm text-slate-500 dark:text-slate-400">
+            {existingName !== null
+              ? `${existingName} already has an account with this email. They keep the same sign in and everything on their account, and no email is sent.`
+              : "They get an email with a link to choose their own password. The link lasts 7 days."}
           </p>
 
           <div className="flex gap-3 pt-2">
@@ -190,7 +204,11 @@ function CreateModal({
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin mx-auto" />
               ) : (
-                "Send invitation"
+                existingName !== null ? (
+                  role === "super_admin" ? "Make them a super admin" : "Make them an admin"
+                ) : (
+                  "Send invitation"
+                )
               )}
             </button>
             <button
@@ -407,9 +425,11 @@ export default function SystemUsersPage() {
     fetchUsers();
   }, []);
 
-  function handleCreated(email: string, emailSent: boolean) {
+  function handleCreated(email: string, result: "invited" | "not_sent" | "promoted") {
     setNotice(
-      emailSent
+      result === "promoted"
+        ? { ok: true, text: `${email} now has admin access. No email was sent.` }
+        : result === "invited"
         ? { ok: true, text: `Invitation sent to ${email}.` }
         : {
             ok: false,
