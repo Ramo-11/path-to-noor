@@ -56,7 +56,7 @@ export default async function AdminDashboardPage() {
           <ul className="mt-2 space-y-1 text-sm">
             {attention.map((item) => (
               <li key={item.key}>
-                <Link href={item.href} className="text-primary-700 dark:text-primary-400 hover:underline">
+                <Link href={item.href} className="text-primary-700 dark:text-primary-400 underline underline-offset-2 decoration-slate-300 dark:decoration-slate-600 hover:decoration-current">
                   {item.label}
                 </Link>
               </li>
@@ -75,7 +75,7 @@ export default async function AdminDashboardPage() {
           <ul className="mt-3 space-y-2 text-sm">
             {progress.map((row) => (
               <li key={row.label} className="flex items-center justify-between gap-4">
-                <Link href={row.href} className="text-primary-700 dark:text-primary-400 hover:underline">
+                <Link href={row.href} className="text-primary-700 dark:text-primary-400 underline underline-offset-2 decoration-slate-300 dark:decoration-slate-600 hover:decoration-current">
                   {row.label}
                 </Link>
                 <span className="font-semibold tabular-nums text-slate-900 dark:text-white">{row.value}</span>
@@ -99,7 +99,7 @@ export default async function AdminDashboardPage() {
                 <li key={person.id} className="flex items-center justify-between gap-4">
                   <Link
                     href={`/admin/users/${person.id}`}
-                    className="min-w-0 truncate text-primary-700 dark:text-primary-400 hover:underline"
+                    className="min-w-0 truncate text-primary-700 dark:text-primary-400 underline underline-offset-2 decoration-slate-300 dark:decoration-slate-600 hover:decoration-current"
                   >
                     {person.name}
                   </Link>

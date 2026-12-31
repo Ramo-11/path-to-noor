@@ -55,6 +55,13 @@ export function AdminSidebar({ userRole }: AdminSidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [badges, setBadges] = useState<Record<string, number>>({});
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (window.innerWidth < 768) setCollapsed(true);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
   const loadWaiting = useCallback(async () => {
     try {
       const res = await fetch("/api/admin/attention", { cache: "no-store" });

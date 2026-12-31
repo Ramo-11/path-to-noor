@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 import { connectDB } from "@/db/connection";
 import { User } from "@/db/models/User";
+import type { HelpKind } from "@/lib/help-request-types";
 
 function getResend(): Resend | null {
   const apiKey = process.env.RESEND_API_KEY;
@@ -514,6 +515,28 @@ export async function sendAdminMentorRequestEmail(data: {
     await sendAdminNotice("mentor request notice", "New mentor request | Basmet Dawah", html);
   } catch (error) {
     console.error("[Email] Mentor request notice failed:", error);
+  }
+}
+
+const HELP_LABELS: Record<HelpKind, string> = {
+  islam: "Someone wants to accept Islam",
+  talk: "Someone would like to talk privately",
+  kit: "New Quran or welcome kit request",
+  mentor: "New mentor request from a visitor",
+};
+
+export async function sendAdminHelpRequestEmail(kind: HelpKind): Promise<void> {
+  try {
+    const html = adminShell(
+      HELP_LABELS[kind],
+      [],
+      { label: "Private", text: "The details are only shown in the admin portal, after you sign in." },
+      "Open requests",
+      `${SITE_URL}/admin/requests`
+    );
+    await sendAdminNotice("help request notice", `${HELP_LABELS[kind]} | Basmet Dawah`, html);
+  } catch (error) {
+    console.error("[Email] Help request notice failed:", error);
   }
 }
 

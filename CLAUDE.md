@@ -84,4 +84,9 @@ Public routes allow unauthenticated browsing. Auth required for progress, bookma
 - Admin panel keeps its older slate/primary styling.
 
 ## Admin Panel
-Sidebar: Dashboard, Topics, Learning Paths, Modules, Lessons, Quizzes, Stories, Mentorship, Reports (learner lesson feedback), Users, System Users (super_admin only). See `src/components/admin/AdminSidebar.tsx`.
+Sidebar: `navItems` in `src/components/admin/AdminSidebar.tsx`.
+- What is waiting for the team comes from `getAttention()` in `src/lib/admin-attention.ts`. It feeds the dashboard list and the sidebar badges; add new kinds of requests there.
+- Progress (`/admin/learners`, `src/lib/admin-learners.ts`): "gone quiet" is 14 days, "not started" is 7 days, and new unverified signups are left out.
+- Contact form messages are saved and emailed. `ContactMessage` shares the `lessonreports` collection because the shared cluster is at its collection limit, so every query filters on `kind: "message"`.
+- Team notices go to admin@basmetdawah.org plus admins with `emailNotices` on (System Users, Edit). Send them through `sendAdminNotice` in `src/lib/email.ts`.
+- `lastLoginAt` means last seen (refreshed at most every 12 hours), recorded since 2026-12-31.
