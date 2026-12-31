@@ -20,6 +20,7 @@ interface SystemUser {
   email: string;
   role: "admin" | "super_admin";
   isActive: boolean;
+  emailNotices?: boolean;
   createdAt: string;
 }
 
@@ -233,6 +234,7 @@ function EditModal({
   const [name, setName] = useState(user.name);
   const [role, setRole] = useState(user.role);
   const [isActive, setIsActive] = useState(user.isActive);
+  const [emailNotices, setEmailNotices] = useState(Boolean(user.emailNotices));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -245,7 +247,12 @@ function EditModal({
       const res = await fetch(`/api/admin/system-users/${user._id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, role, isActive }),
+        body: JSON.stringify({
+          name,
+          role: role === user.role ? undefined : role,
+          isActive,
+          emailNotices,
+        }),
       });
 
       const data = await res.json();
@@ -337,6 +344,22 @@ function EditModal({
               className="text-sm text-slate-700 dark:text-slate-300"
             >
               Active
+            </label>
+          </div>
+
+          <div className="flex items-start gap-2">
+            <input
+              id="edit-notices"
+              type="checkbox"
+              checked={emailNotices}
+              onChange={(e) => setEmailNotices(e.target.checked)}
+              className="mt-0.5 rounded border-slate-300 dark:border-slate-600 text-primary-600 focus:ring-primary-500"
+            />
+            <label
+              htmlFor="edit-notices"
+              className="text-sm text-slate-700 dark:text-slate-300"
+            >
+              Email this person about new messages and requests
             </label>
           </div>
 
@@ -433,7 +456,7 @@ export default function SystemUsersPage() {
               System Users
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              Manage administrators and super administrators
+              Manage administrators. Notification emails always go to admin@basmetdawah.org, plus anyone you turn them on for.
             </p>
           </div>
         </div>
@@ -491,6 +514,11 @@ export default function SystemUsersPage() {
                       <p className="text-xs text-slate-500 dark:text-slate-400">
                         {user.email}
                       </p>
+                      {user.emailNotices ? (
+                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                          Gets notification emails
+                        </p>
+                      ) : null}
                     </td>
                     <td className="px-4 py-3">
                       <span

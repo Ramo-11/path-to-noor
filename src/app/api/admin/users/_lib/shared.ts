@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import mongoose from "mongoose";
 import { User } from "@/db/models/User";
+import { ContactMessage } from "@/db/models/ContactMessage";
 import { MentorRequest } from "@/db/models/MentorRequest";
 import { MentorApplication } from "@/db/models/MentorApplication";
 import { sendPasswordResetEmail, sendInvitationEmail } from "@/lib/email";
@@ -39,11 +40,12 @@ export async function issueSetPasswordLink(
 }
 
 export async function deleteLearners(ids: string[]): Promise<number> {
-  const targets = await User.find({ _id: { $in: ids }, role: "user" }).select("_id").lean();
+  const targets = await User.find({ _id: { $in: ids }, role: "user" }).select("_id email").lean();
   const targetIds = targets.map((t) => t._id);
   if (targetIds.length === 0) return 0;
   await MentorRequest.deleteMany({ revertId: { $in: targetIds } });
   await MentorApplication.deleteMany({ userId: { $in: targetIds } });
+  await ContactMessage.deleteMany({ kind: "message", email: { $in: targets.map((t) => t.email) } });
   await MentorRequest.updateMany(
     { mentorId: { $in: targetIds }, status: "assigned" },
     { $set: { status: "pending" }, $unset: { mentorId: 1 } }

@@ -1,22 +1,18 @@
 import { NextResponse } from "next/server";
 import { requireAdmin, isAdminSession } from "@/lib/admin-auth";
-import { connectDB } from "@/db/connection";
-import { MentorRequest } from "@/db/models/MentorRequest";
-import { MentorApplication } from "@/db/models/MentorApplication";
+import { getAttention } from "@/lib/admin-attention";
 
 export async function GET() {
   const auth = await requireAdmin();
   if (!isAdminSession(auth)) return auth;
 
   try {
-    await connectDB();
-    const [requests, volunteers] = await Promise.all([
-      MentorRequest.countDocuments({ status: "pending" }),
-      MentorApplication.countDocuments({ status: "pending" }),
-    ]);
-    return NextResponse.json({
-      data: { requests, volunteers, total: requests + volunteers },
-    });
+    const badges: Record<string, number> = {};
+    for (const item of await getAttention()) {
+      const page = item.href.split("?")[0];
+      badges[page] = (badges[page] ?? 0) + item.count;
+    }
+    return NextResponse.json({ data: { badges } });
   } catch (error) {
     console.error("[API] GET /admin/attention error:", error);
     return NextResponse.json({ error: "Failed to load counts" }, { status: 500 });

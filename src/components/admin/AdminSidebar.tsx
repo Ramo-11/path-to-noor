@@ -17,6 +17,8 @@ import {
   Handshake,
   Heart,
   Flag,
+  Mail,
+  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
@@ -30,6 +32,8 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/learners", label: "Progress", icon: TrendingUp },
+  { href: "/admin/messages", label: "Messages", icon: Mail },
   { href: "/admin/topics", label: "Topics", icon: BookOpen },
   { href: "/admin/paths", label: "Learning Paths", icon: Route },
   { href: "/admin/modules", label: "Modules", icon: Library },
@@ -49,14 +53,14 @@ interface AdminSidebarProps {
 export function AdminSidebar({ userRole }: AdminSidebarProps) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
-  const [waiting, setWaiting] = useState(0);
+  const [badges, setBadges] = useState<Record<string, number>>({});
 
   const loadWaiting = useCallback(async () => {
     try {
       const res = await fetch("/api/admin/attention", { cache: "no-store" });
       if (!res.ok) return;
       const json = await res.json();
-      if (typeof json?.data?.total === "number") setWaiting(json.data.total);
+      if (json?.data?.badges) setBadges(json.data.badges);
     } catch {
       return;
     }
@@ -114,6 +118,8 @@ export function AdminSidebar({ userRole }: AdminSidebarProps) {
             pathname === item.href ||
             (item.href !== "/admin" && pathname.startsWith(item.href));
 
+          const waiting = badges[item.href] ?? 0;
+
           return (
             <Link
               key={item.href}
@@ -127,7 +133,7 @@ export function AdminSidebar({ userRole }: AdminSidebarProps) {
             >
               <item.icon className="h-5 w-5 flex-shrink-0" />
               {!collapsed && <span>{item.label}</span>}
-              {item.href === "/admin/mentorship" && waiting > 0 && (
+              {waiting > 0 && (
                 <span
                   aria-label={`${waiting} waiting`}
                   className={`${

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { sendContactFormEmail } from "@/lib/email";
 import { rateLimitShared, getClientIp } from "@/lib/rate-limit";
 import { checkBot } from "@/lib/bot-guard";
+import { connectDB } from "@/db/connection";
+import { ContactMessage } from "@/db/models/ContactMessage";
 import { contactSchema, CONTACT_TOPICS } from "@/lib/validations";
 
 const TOPIC_LABELS: Record<(typeof CONTACT_TOPICS)[number], string> = {
@@ -41,7 +43,17 @@ export async function POST(request: NextRequest) {
     const { name, email, subject, message, topic } = parsed.data;
     const label = topic === "other" ? subject.replace(/[\r\n]+/g, " ") : TOPIC_LABELS[topic];
 
-    await sendContactFormEmail({ name, email, subject: label, message });
+    const [saved, emailed] = await Promise.allSettled([
+      connectDB().then(() =>
+        ContactMessage.create({ name, email, topic, subject: label, message })
+      ),
+      sendContactFormEmail({ name, email, subject: label, message }),
+    ]);
+    if (saved.status === "rejected") {
+      console.error("[API] POST /contact could not save the message:", saved.reason);
+    }
+    const reached = saved.status === "fulfilled" || (emailed.status === "fulfilled" && emailed.value);
+    if (!reached) throw new Error("message was neither saved nor emailed");
 
     return NextResponse.json({ success: true });
   } catch (error) {

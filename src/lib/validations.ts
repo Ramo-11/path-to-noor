@@ -400,6 +400,7 @@ export const updateSystemUserSchema = z
     name: z.string().trim().min(1, "Name is required").max(100).optional(),
     role: z.enum(["admin", "super_admin"]).optional(),
     isActive: z.boolean().optional(),
+    emailNotices: z.boolean().optional(),
   })
   .strict();
 

@@ -25,7 +25,7 @@ export async function PUT(
         { status: 400 }
       );
     }
-    const { name, role, isActive } = parsed.data;
+    const { name, role, isActive, emailNotices } = parsed.data;
 
     // Prevent super admin from changing their own role
     if (role && id === auth.user.id) {
@@ -62,6 +62,7 @@ export async function PUT(
     if (name !== undefined) update.name = name;
     if (role !== undefined) update.role = role;
     if (isActive !== undefined) update.isActive = isActive;
+    if (emailNotices !== undefined) update.emailNotices = emailNotices;
 
     const updated = await User.findByIdAndUpdate(
       id,

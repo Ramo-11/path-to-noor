@@ -43,6 +43,7 @@ export interface IUser extends Document {
   resetToken?: string;
   resetTokenExpiry?: Date;
   lastLoginAt?: Date;
+  emailNotices?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -125,6 +126,7 @@ const UserSchema = new Schema<IUser>(
     resetToken: { type: String, select: false },
     resetTokenExpiry: { type: Date, select: false },
     lastLoginAt: { type: Date },
+    emailNotices: { type: Boolean, default: undefined },
   },
   { timestamps: true }
 );

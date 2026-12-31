@@ -307,7 +307,7 @@ export default function UserDetailPage() {
     ["Status", user.isActive ? "Active" : "Inactive"],
     ["Email", verifiedLabel],
     ["Joined", new Date(user.createdAt).toLocaleString()],
-    ["Last sign-in", user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : "Never"],
+    ["Last seen", user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : "Not recorded yet"],
     [
       "Level check",
       user.placement && isStageKey(user.placement.stage) ? `Stage ${STAGE_NUMBER[user.placement.stage]}` : "Not taken",
