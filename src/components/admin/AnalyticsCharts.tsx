@@ -287,7 +287,7 @@ export function AnalyticsCharts() {
         icon={Route}
         summary={`${data.popularPaths.length} paths`}
       >
-        <div className="h-[240px] overflow-y-auto">
+        <div className="h-[240px] overflow-y-auto" tabIndex={0} role="region" aria-label="Learning path engagement">
           {data.popularPaths.length === 0 ? (
             <div className="flex items-center justify-center h-full">
               <p className="text-sm text-slate-400">No learning path data yet</p>
@@ -313,7 +313,7 @@ export function AnalyticsCharts() {
                         style={{ width: `${path.avgCompletion}%` }}
                       />
                     </div>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       {path.totalLessons} lessons
                     </p>
                   </div>
