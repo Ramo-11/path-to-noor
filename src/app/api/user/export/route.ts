@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
     await connectDB();
     const user = await User.findById(session.user.id)
       .select(
-        "email name role userType preferredLanguage progress bookmarks quizResults completedTopics placement createdAt lastLoginAt"
+        "email name role userType preferredLanguage progress bookmarks quizResults completedTopics placement firstDays createdAt lastLoginAt"
       )
       .lean();
     if (!user) {
@@ -82,6 +82,7 @@ export async function GET(request: NextRequest) {
             takenAt: user.placement.takenAt,
           }
         : null,
+      firstDaysChecklist: user.firstDays ?? [],
       progress: progress.map((p) => ({ ...lessonRef(p.lessonId), completedAt: p.completedAt })),
       bookmarks: bookmarks.map((b) => lessonRef(b)),
       quizResults: quizResults.map((r) => ({

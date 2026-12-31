@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-purpose-of-life",
+  "minutes": 91,
+  "title": {
+    "en": "The purpose of life",
+    "ar": "الغاية من الحياة",
+    "es": "El propósito de la vida"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "Jeffrey Lang speaks about the purpose of life."
+      }
+    ],
+    "ar": [
+      {
+        "p": "يتحدث جيفري لانغ عن الغاية من الحياة."
+      }
+    ],
+    "es": [
+      {
+        "p": "Jeffrey Lang habla sobre el propósito de la vida."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=ifllgTA2pmY",
+    "title": {
+      "en": "The purpose of life",
+      "ar": "الغاية من الحياة",
+      "es": "El propósito de la vida"
+    },
+    "by": {
+      "en": "Jeffrey Lang",
+      "ar": "جيفري لانغ",
+      "es": "Jeffrey Lang"
+    },
+    "seconds": 5465
+  }
+}

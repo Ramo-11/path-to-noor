@@ -45,7 +45,7 @@ Public routes allow unauthenticated browsing. Auth required for progress, bookma
 - `src/i18n/` (routing.ts, request.ts, navigation.ts), `src/messages/`, `src/proxy.ts` (Next 16 name for middleware)
 
 ## Data Models
-- **User**: role, preferredLanguage, progress [{lessonId, completedAt}], bookmarks, optional `placement { stage, answers, takenAt }` from the level check, optional `track` (`curious|new|muslim`), `userType` (`revert|mentor`; mentor only through an approved volunteer application)
+- **User**: role, preferredLanguage, progress [{lessonId, completedAt}], bookmarks, optional `placement { stage, answers, takenAt }` from the level check, optional `firstDays` (ticked checklist step ids), optional `track` (`curious|new|muslim`), `userType` (`revert|mentor`; mentor only through an approved volunteer application)
 - **Topic**: hierarchical (parent self-ref), name/desc per-locale, slug, icon, order
 - **Module**: title/desc per-locale, topics [ref], lessons [{lessonId, order}]
 - **Lesson**: title/content per-locale (TipTap JSON as Mixed), type (article/video/quiz), estimatedMinutes
@@ -67,6 +67,7 @@ Public routes allow unauthenticated browsing. Auth required for progress, bookma
 ## Learner Experience
 - Vocabulary shown to learners: Paths have Steps (the `Module` model) which have Lessons; Library (the `Topic` model); Knowledge check (the `Quiz` model); Saved (bookmarks); My journey (`/journey`); Talk to a mentor (`/mentor`). Old routes redirect in `next.config.ts`.
 - Tracks (Omar, 2026-10-24): the home asks "Where are you today?" with three cards and nothing else in the hero. `curious` -> `/curious` (path `discover-islam`), `new` -> the level check `/start`, `muslim` -> `/muslim` (`growing-deeper`, `walk-with-a-new-muslim`, and the volunteer form `/mentor/volunteer`). Definitions in `src/lib/tracks.ts`; guests keep the choice in localStorage `bd.track`, `TrackSync` copies it to the account. Stage chips and stage colors show only on staged paths.
+- First 30 days checklist at `/first-30-days` (Omar, 2026-12-31): 7 daily steps, then three weeks of steps, all pointing at existing lessons. Steps in `src/lib/first-days.ts`, wording in the `firstDays` messages, UI in `src/components/first-days/`. Ticks stay in localStorage `bd.firstDays` for guests and move to `User.firstDays` on sign in. Linked from the home page, the level check result (stage 1), My journey (`new` track) and the footer. Keep it gentle: no streaks, no dates, no reminders. Never change a step id, saved ticks use it.
 - Public forms (register, contact, forgot password) go through `src/lib/bot-guard.ts`: honeypot, minimum fill time, and Cloudflare Turnstile when `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` are both set.
 - Level check at `/start`: scoring in `src/lib/placement.ts` (the server recomputes on save); guests keep the result in localStorage (`bd.placement`), `PlacementSync` copies it to the account after sign-in.
 - Path outlines, recommendations, and learner state: `src/lib/learning.ts` (server) and `src/lib/learning-types.ts` (client-safe types plus `pickRecommendedPath`).

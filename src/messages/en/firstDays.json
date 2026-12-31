@@ -1,0 +1,114 @@
+{
+  "metaTitle": "Your first 30 days as a Muslim",
+  "metaDescription": "A gentle checklist for new Muslims: one small step a day for the first 7 days, then a few each week up to day 30.",
+  "title": "Your first 30 days, one small step at a time.",
+  "lead": "One thing a day for the first week, then a few each week.",
+  "start": "Start with day 1",
+  "continue": "Continue",
+  "allDoneAction": "See what comes next",
+  "prayNow": "You can begin praying now, as best you can. You do not have to learn everything first. If you miss a day here, just carry on from where you stopped.",
+  "week1": {
+    "title": "Your first 7 days",
+    "lead": "One small step a day. Tick it when you are ready."
+  },
+  "later": {
+    "title": "The rest of your first 30 days",
+    "lead": "Go at your own pace, in any order. Taking longer is fine."
+  },
+  "week2": {
+    "title": "Settle into prayer",
+    "days": "Days 8 to 14"
+  },
+  "week3": {
+    "title": "Know what you believe",
+    "days": "Days 15 to 21"
+  },
+  "week4": {
+    "title": "Bring it into daily life",
+    "days": "Days 22 to 30"
+  },
+  "day": "Day {day}",
+  "progress": "{done} of {total} done",
+  "lessonFinished": "Lesson finished",
+  "openLesson": "Open the lesson",
+  "saveFailed": "We could not save that. Check your connection and try again.",
+  "guest": "Your ticks are kept on this device. <link>Create a free account</link> to keep them everywhere.",
+  "card": {
+    "title": "Your first 7 and 30 days",
+    "body": "A short checklist, one small step at a time.",
+    "action": "See the checklist",
+    "continue": "Continue the checklist"
+  },
+  "home": {
+    "title": "New to Islam? Take it day by day.",
+    "lead": "A simple checklist for your first 7 days, then your first 30."
+  },
+  "items": {
+    "shahada": {
+      "title": "Know the words you said",
+      "line": "Go over the shahada and what it means."
+    },
+    "wudu": {
+      "title": "Learn to wash for prayer",
+      "line": "Make wudu once, following the steps."
+    },
+    "prayerTimes": {
+      "title": "Learn the five prayer times",
+      "line": "Set a gentle reminder for each one."
+    },
+    "prayAlong": {
+      "title": "Walk through one prayer",
+      "line": "See what to say in each part, step by step."
+    },
+    "fatiha": {
+      "title": "Start learning Al-Fatiha",
+      "line": "One verse is enough for today."
+    },
+    "talk": {
+      "title": "Talk to someone",
+      "line": "You do not have to do this alone.",
+      "action": "Talk to a mentor"
+    },
+    "pillars": {
+      "title": "See the whole picture",
+      "line": "Meet the five pillars. You have already begun the first two."
+    },
+    "bowing": {
+      "title": "Learn the words for bowing and prostrating",
+      "line": "Two short phrases, repeated."
+    },
+    "sitting": {
+      "title": "Learn what to say while sitting",
+      "line": "This one is longer, so take a few days."
+    },
+    "shortSurah": {
+      "title": "Learn one short surah",
+      "line": "Al-Ikhlas has only four verses."
+    },
+    "faith": {
+      "title": "Meet the six pillars of faith",
+      "line": "What every Muslim believes."
+    },
+    "fatihaMeaning": {
+      "title": "Understand Al-Fatiha",
+      "line": "Know what you are asking for in every prayer."
+    },
+    "friday": {
+      "title": "Learn about the Friday prayer",
+      "line": "Visit a masjid near you when you are ready."
+    },
+    "food": {
+      "title": "Learn what to avoid in food and drink",
+      "line": "Start with pork and alcohol."
+    },
+    "phrases": {
+      "title": "Use two everyday phrases",
+      "line": "Alhamdulillah and in sha Allah."
+    },
+    "next": {
+      "title": "Choose what comes next",
+      "line": "Keep going with daily life as a Muslim.",
+      "action": "See the next path"
+    }
+  }
+}

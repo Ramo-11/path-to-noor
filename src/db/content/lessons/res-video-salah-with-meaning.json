@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-salah-with-meaning",
+  "minutes": 16,
+  "title": {
+    "en": "The prayer with its meaning, step by step",
+    "ar": "الصلاة ومعانيها خطوة بخطوة",
+    "es": "La oración con su significado, paso a paso"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "Follow the prayer step by step, with an explanation of what is said in it."
+      }
+    ],
+    "ar": [
+      {
+        "p": "تابع الصلاة خطوة بخطوة، مع شرح ما يقال فيها."
+      }
+    ],
+    "es": [
+      {
+        "p": "Sigue la oración paso a paso, con una explicación de lo que se dice en ella."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=57mvyD9Rk1U",
+    "title": {
+      "en": "The prayer with its meaning, step by step",
+      "ar": "الصلاة ومعانيها خطوة بخطوة",
+      "es": "La oración con su significado, paso a paso"
+    },
+    "by": {
+      "en": "Iqbal Nasim, Islam Channel",
+      "ar": "إقبال نسيم، Islam Channel",
+      "es": "Iqbal Nasim, Islam Channel"
+    },
+    "seconds": 986
+  }
+}

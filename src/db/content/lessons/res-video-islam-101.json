@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-islam-101",
+  "minutes": 41,
+  "title": {
+    "en": "Islam 101",
+    "ar": "مدخل إلى الإسلام",
+    "es": "Introducción al Islam"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "A university talk that introduces Islam from the beginning."
+      }
+    ],
+    "ar": [
+      {
+        "p": "محاضرة جامعية تعرّف بالإسلام من البداية."
+      }
+    ],
+    "es": [
+      {
+        "p": "Una charla universitaria que presenta el Islam desde el principio."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=8XPbalPahx0",
+    "title": {
+      "en": "Islam 101",
+      "ar": "مدخل إلى الإسلام",
+      "es": "Introducción al Islam"
+    },
+    "by": {
+      "en": "Sheikh Uthman Ibn Farooq",
+      "ar": "الشيخ عثمان بن فاروق",
+      "es": "Sheikh Uthman Ibn Farooq"
+    },
+    "seconds": 2454
+  }
+}

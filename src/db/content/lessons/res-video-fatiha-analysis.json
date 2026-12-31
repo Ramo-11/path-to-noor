@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-fatiha-analysis",
+  "minutes": 175,
+  "title": {
+    "en": "Surah Al-Fatiha in depth",
+    "ar": "سورة الفاتحة بتعمق",
+    "es": "La sura Al-Fátiha en profundidad"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "A long lecture on Al-Fatiha, for when you want to go deeper."
+      }
+    ],
+    "ar": [
+      {
+        "p": "محاضرة طويلة عن سورة الفاتحة، حين تريد أن تتعمق."
+      }
+    ],
+    "es": [
+      {
+        "p": "Una conferencia larga sobre Al-Fátiha, para cuando quieras profundizar."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=THJUwTWxJmA",
+    "title": {
+      "en": "Surah Al-Fatiha in depth",
+      "ar": "سورة الفاتحة بتعمق",
+      "es": "La sura Al-Fátiha en profundidad"
+    },
+    "by": {
+      "en": "Nouman Ali Khan",
+      "ar": "نعمان علي خان",
+      "es": "Nouman Ali Khan"
+    },
+    "seconds": 10498
+  }
+}

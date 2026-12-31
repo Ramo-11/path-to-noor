@@ -4,6 +4,7 @@ import { connectDB } from "@/db/connection";
 import { LearningPath } from "@/db/models/LearningPath";
 import { Lesson } from "@/db/models/Lesson";
 import "@/db/models/Module";
+import { toFirstDaysIds } from "@/lib/first-days";
 import { User } from "@/db/models/User";
 import { STAGES, isStageKey, type LocalizedText, type StageKey } from "@/lib/stages";
 import {
@@ -202,6 +203,20 @@ export async function getPathOutlines(
   return sortOutlines(paths.map((p) => buildOutline(p, completed)));
 }
 
+export async function getLessonOutlines(slugs: string[], ctx: AudienceContext): Promise<LessonOutline[]> {
+  await connectDB();
+  const lessons = await Lesson.find({ ...audienceFilter(ctx), slug: { $in: slugs } })
+    .select("title slug estimatedMinutes")
+    .lean();
+  return lessons.map((lesson) => ({
+    id: lesson._id.toString(),
+    slug: lesson.slug,
+    title: toText(lesson.title),
+    estimatedMinutes: lesson.estimatedMinutes || 0,
+    completed: false,
+  }));
+}
+
 export async function getPathsByStage(
   ctx: AudienceContext,
   completed: Set<string> = new Set()
@@ -265,10 +280,11 @@ export async function getLearnerState(
   let placement: PlacementSummary | null = null;
   let track: TrackKey | null = null;
   let progress: Array<{ lessonId: string; completedAt: Date }> = [];
+  let firstDays: string[] = [];
 
   if (userId) {
     await connectDB();
-    const user = await User.findById(userId).select("progress placement track").lean();
+    const user = await User.findById(userId).select("progress placement track firstDays").lean();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const u = user as any;
     progress = (u?.progress || []).map((p: { lessonId: unknown; completedAt: Date }) => ({
@@ -276,6 +292,7 @@ export async function getLearnerState(
       completedAt: p.completedAt,
     }));
     track = isTrackKey(u?.track) ? u.track : null;
+    firstDays = toFirstDaysIds(u?.firstDays);
     if (u?.placement && isStageKey(u.placement.stage)) {
       const answers =
         u.placement.answers instanceof Map
@@ -317,6 +334,7 @@ export async function getLearnerState(
     track,
     placement,
     completedLessonIds: [...completed],
+    firstDays,
     currentPath: currentPath ?? (recommendation.path && !recommendation.path.isComplete ? recommendation.path : null),
     recommendedPath: recommendation.path,
     recommendedIsFallback: recommendation.isFallback,

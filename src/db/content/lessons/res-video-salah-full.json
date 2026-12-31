@@ -1,0 +1,41 @@
+{
+  "slug": "res-video-salah-full",
+  "minutes": 63,
+  "title": {
+    "en": "How to pray: the full guide",
+    "ar": "كيف تصلي: الدليل الكامل",
+    "es": "Cómo rezar: la guía completa"
+  },
+  "body": {
+    "en": [
+      {
+        "p": "A long guide to the whole prayer, with a demonstration and the evidence for each part. Watch it in pieces."
+      }
+    ],
+    "ar": [
+      {
+        "p": "دليل مطوّل للصلاة كاملة، مع تطبيق عملي وأدلة كل جزء. شاهده على أجزاء."
+      }
+    ],
+    "es": [
+      {
+        "p": "Una guía larga de toda la oración, con demostración y las evidencias de cada parte. Mírala por partes."
+      }
+    ]
+  },
+  "sources": [],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=K9Ud5E28Cpc",
+    "title": {
+      "en": "How to pray: the full guide",
+      "ar": "كيف تصلي: الدليل الكامل",
+      "es": "Cómo rezar: la guía completa"
+    },
+    "by": {
+      "en": "The Daily Reminder",
+      "ar": "The Daily Reminder",
+      "es": "The Daily Reminder"
+    },
+    "seconds": 3793
+  }
+}

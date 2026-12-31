@@ -14,6 +14,7 @@ export interface MeSignedIn {
   track: TrackKey | null;
   placement: PlacementSummary | null;
   completedLessonIds: string[];
+  firstDays: string[];
   currentPath: PathOutline | null;
   recommendedPath: PathOutline | null;
   recommendedIsFallback: boolean;

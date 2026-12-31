@@ -1,0 +1,114 @@
+{
+  "metaTitle": "Tus primeros 30 días como musulmán",
+  "metaDescription": "Una lista sencilla para nuevos musulmanes: un pequeño paso al día durante los primeros 7 días y luego unos pocos cada semana hasta el día 30.",
+  "title": "Tus primeros 30 días, un pequeño paso a la vez.",
+  "lead": "Una cosa al día la primera semana y luego unas pocas cada semana.",
+  "start": "Empezar con el día 1",
+  "continue": "Continuar",
+  "allDoneAction": "Ver qué sigue",
+  "prayNow": "Puedes empezar a rezar ya, lo mejor que puedas. No tienes que aprenderlo todo primero. Si te saltas un día aquí, sigue desde donde lo dejaste.",
+  "week1": {
+    "title": "Tus primeros 7 días",
+    "lead": "Un pequeño paso al día. Márcalo cuando estés listo."
+  },
+  "later": {
+    "title": "El resto de tus primeros 30 días",
+    "lead": "Ve a tu ritmo y en el orden que quieras. Tardar más está bien."
+  },
+  "week2": {
+    "title": "Afianza la oración",
+    "days": "Días 8 a 14"
+  },
+  "week3": {
+    "title": "Conoce lo que crees",
+    "days": "Días 15 a 21"
+  },
+  "week4": {
+    "title": "Llévalo a la vida diaria",
+    "days": "Días 22 a 30"
+  },
+  "day": "Día {day}",
+  "progress": "{done} de {total} hechos",
+  "lessonFinished": "Lección terminada",
+  "openLesson": "Abrir la lección",
+  "saveFailed": "No pudimos guardarlo. Revisa tu conexión e inténtalo de nuevo.",
+  "guest": "Tus marcas se guardan en este dispositivo. <link>Crea una cuenta gratis</link> para tenerlas en todas partes.",
+  "card": {
+    "title": "Tus primeros 7 y 30 días",
+    "body": "Una lista corta, un pequeño paso a la vez.",
+    "action": "Ver la lista",
+    "continue": "Continuar la lista"
+  },
+  "home": {
+    "title": "¿Eres nuevo en el Islam? Ve día a día.",
+    "lead": "Una lista sencilla para tus primeros 7 días y luego para los primeros 30."
+  },
+  "items": {
+    "shahada": {
+      "title": "Conoce las palabras que dijiste",
+      "line": "Repasa la shahada y lo que significa."
+    },
+    "wudu": {
+      "title": "Aprende a lavarte para la oración",
+      "line": "Haz el wudu una vez, siguiendo los pasos."
+    },
+    "prayerTimes": {
+      "title": "Aprende los cinco horarios de oración",
+      "line": "Pon un recordatorio amable para cada uno."
+    },
+    "prayAlong": {
+      "title": "Recorre una oración completa",
+      "line": "Mira qué se dice en cada parte, paso a paso."
+    },
+    "fatiha": {
+      "title": "Empieza a aprender Al-Fátiha",
+      "line": "Una aleya basta por hoy."
+    },
+    "talk": {
+      "title": "Habla con alguien",
+      "line": "No tienes que hacer esto solo.",
+      "action": "Hablar con un mentor"
+    },
+    "pillars": {
+      "title": "Mira el panorama completo",
+      "line": "Conoce los cinco pilares. Ya empezaste con los dos primeros."
+    },
+    "bowing": {
+      "title": "Aprende qué decir al inclinarte y postrarte",
+      "line": "Dos frases cortas que se repiten."
+    },
+    "sitting": {
+      "title": "Aprende qué decir al sentarte",
+      "line": "Esta es más larga, así que tómate unos días."
+    },
+    "shortSurah": {
+      "title": "Aprende una sura corta",
+      "line": "Al-Ijlás tiene solo cuatro aleyas."
+    },
+    "faith": {
+      "title": "Conoce los seis pilares de la fe",
+      "line": "Lo que cree todo musulmán."
+    },
+    "fatihaMeaning": {
+      "title": "Entiende Al-Fátiha",
+      "line": "Conoce lo que pides en cada oración."
+    },
+    "friday": {
+      "title": "Conoce la oración del viernes",
+      "line": "Visita una mezquita cercana cuando estés listo."
+    },
+    "food": {
+      "title": "Aprende qué evitar al comer y beber",
+      "line": "Empieza por el cerdo y el alcohol."
+    },
+    "phrases": {
+      "title": "Usa dos frases cotidianas",
+      "line": "Alhamdulillah e in sha Allah."
+    },
+    "next": {
+      "title": "Elige lo que sigue",
+      "line": "Continúa con la vida diaria como musulmán.",
+      "action": "Ver el siguiente camino"
+    }
+  }
+}

@@ -31,6 +31,7 @@ export const MESSAGE_NAMESPACES = [
   "install",
   "tracks",
   "volunteer",
+  "firstDays",
 ] as const;
 
 export default getRequestConfig(async ({ requestLocale }) => {
