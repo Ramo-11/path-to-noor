@@ -20,6 +20,20 @@ const STAGE_LOOK: Record<StageKey, { glow: string; tint: string; text: string; s
 
 const DEFAULT_LOOK = { glow: "#ffe3d3", tint: PRIMARY_TINT, text: PRIMARY, solid: PRIMARY };
 
+let markCache: Promise<string> | null = null;
+
+function loadMark() {
+  if (!markCache) {
+    markCache = readFile(path.join(process.cwd(), "public", "brand", "mark.png")).then(
+      (file) => `data:image/png;base64,${file.toString("base64")}`
+    );
+    markCache.catch(() => {
+      markCache = null;
+    });
+  }
+  return markCache;
+}
+
 let fontCache: Promise<{ regular: Buffer; semibold: Buffer }> | null = null;
 
 function loadFonts() {
@@ -78,10 +92,11 @@ interface OgOptions {
 }
 
 export async function renderOgImage({ locale, title, kind, stage }: OgOptions) {
-  const [t, tStages, fonts] = await Promise.all([
+  const [t, tStages, fonts, mark] = await Promise.all([
     getTranslations({ locale, namespace: "feedback.og" }),
     getTranslations({ locale, namespace: "stages" }),
     loadFonts(),
+    loadMark(),
   ]);
 
   const rtl = locale === "ar";
@@ -115,31 +130,11 @@ export async function renderOgImage({ locale, title, kind, stage }: OgOptions) {
             ...side,
           }}
         >
-          <svg width="340" height="340" viewBox="0 0 32 32">
-            <path d="M8.5 20.5a7.5 7.5 0 0 1 15 0Z" fill="#F07C5E" />
-            <path
-              d="M16 7.5v3M8.9 10.4l2 2M23.1 10.4l-2 2"
-              stroke="#E9A21F"
-              strokeWidth="2"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path d="M6.5 21h19" stroke="#2B3990" strokeWidth="2" strokeLinecap="round" />
-          </svg>
+          <img src={mark} width={340} height={340} alt="" />
         </div>
 
         <div style={{ display: "flex", flexDirection: rtl ? "row-reverse" : "row", alignItems: "center", gap: 16 }}>
-          <svg width="56" height="56" viewBox="0 0 32 32">
-            <path d="M8.5 20.5a7.5 7.5 0 0 1 15 0Z" fill="#F07C5E" />
-            <path
-              d="M16 7.5v3M8.9 10.4l2 2M23.1 10.4l-2 2"
-              stroke="#E9A21F"
-              strokeWidth="2"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path d="M6.5 21h19" stroke="#2B3990" strokeWidth="2" strokeLinecap="round" />
-          </svg>
+          <img src={mark} width={56} height={56} alt="" />
           <div style={{ display: "flex", fontSize: 34, fontWeight: 600, color: INK }}>{t("site")}</div>
         </div>
 

@@ -1,4 +1,4 @@
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC_CACHE = `bd-static-${VERSION}`;
 const PAGES_CACHE = `bd-pages-${VERSION}`;
 const OFFLINE_CACHE = `bd-offline-${VERSION}`;
