@@ -20,13 +20,18 @@ const STAGE_LOOK: Record<StageKey, { glow: string; tint: string; text: string; s
 
 const DEFAULT_LOOK = { glow: "#ffe3d3", tint: PRIMARY_TINT, text: PRIMARY, solid: PRIMARY };
 
-let markCache: Promise<string> | null = null;
+let markCache: Promise<{ small: string; large: string }> | null = null;
 
-function loadMark() {
+function loadMarks() {
   if (!markCache) {
-    markCache = readFile(path.join(process.cwd(), "public", "brand", "mark.png")).then(
-      (file) => `data:image/png;base64,${file.toString("base64")}`
-    );
+    const read = async (name: string) => {
+      const file = await readFile(path.join(process.cwd(), "public", "brand", name));
+      return `data:image/png;base64,${file.toString("base64")}`;
+    };
+    markCache = Promise.all([read("mark-gold.png"), read("emblem-gold.png")]).then(([small, large]) => ({
+      small,
+      large,
+    }));
     markCache.catch(() => {
       markCache = null;
     });
@@ -92,11 +97,11 @@ interface OgOptions {
 }
 
 export async function renderOgImage({ locale, title, kind, stage }: OgOptions) {
-  const [t, tStages, fonts, mark] = await Promise.all([
+  const [t, tStages, fonts, marks] = await Promise.all([
     getTranslations({ locale, namespace: "feedback.og" }),
     getTranslations({ locale, namespace: "stages" }),
     loadFonts(),
-    loadMark(),
+    loadMarks(),
   ]);
 
   const rtl = locale === "ar";
@@ -130,11 +135,11 @@ export async function renderOgImage({ locale, title, kind, stage }: OgOptions) {
             ...side,
           }}
         >
-          <img src={mark} width={340} height={340} alt="" />
+          <img src={marks.large} width={340} height={340} alt="" />
         </div>
 
         <div style={{ display: "flex", flexDirection: rtl ? "row-reverse" : "row", alignItems: "center", gap: 16 }}>
-          <img src={mark} width={56} height={56} alt="" />
+          <img src={marks.small} width={56} height={56} alt="" />
           <div style={{ display: "flex", fontSize: 34, fontWeight: 600, color: INK }}>{t("site")}</div>
         </div>
 

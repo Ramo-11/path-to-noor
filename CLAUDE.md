@@ -83,7 +83,7 @@ Public routes allow unauthenticated browsing. Auth required for progress, bookma
 - Copy rule: short. One sentence leads, nothing said twice, long optional detail behind a `more` block. Lessons favor visual blocks over paragraphs (Omar, 2026-10-17). Quran and hadith quotes and their citations are never reworded; lesson prose may be trimmed and restructured without changing any ruling.
 - No colored side-stripe accents on cards, quotes, or panels anywhere (Omar called them AI slop).
 - Fonts: Readex Pro (Latin and Arabic UI), Amiri (Arabic phrases).
-- The logo is `docs/brand/basmet-dawah-logo.png` (official, never redrawn). Its emblem, without the wordmark, is `public/brand/mark.png` (navbar, footer, share images). App icons come from the sahab repo's `resources/app-icons` run on that emblem; the generator does not detect this repo's nested root layout, so copy its outputs to `src/app/` by hand.
+- Logo (Omar picked "B", gold, 2027-01-01): vectors in `docs/brand/` (`-logo` full lockup, `-emblem` with hands, `-mark` simplified for small sizes). `public/brand/mark-gold.png` (navbar, footer, share images) and the app icons use the simplified mark; `public/brand/emblem-gold.png` is the large art on share images. Icons sit in `public/` and `src/app/`.
 - Admin panel keeps its older slate/primary styling.
 
 ## Admin Panel

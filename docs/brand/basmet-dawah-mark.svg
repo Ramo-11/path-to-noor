@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1000 1000"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E4A8"/><stop offset="1" stop-color="#CFA450"/></linearGradient></defs><circle cx="500" cy="500" r="500" fill="#A8813C"/>
+  <circle cx="500" cy="215" r="92" fill="#FFFDF6"/>
+  <path d="M500 560C410 390 280 300 120 340L145 450C285 410 400 465 500 560ZM500 560C590 390 720 300 880 340L855 450C715 410 600 465 500 560Z" fill="#FFFDF6"/>
+  <path d="M190 690C340 520 610 670 850 480C880 760 590 960 190 690Z" fill="#1E4D38"/></svg>
